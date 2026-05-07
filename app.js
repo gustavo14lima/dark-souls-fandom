@@ -13,7 +13,8 @@ var HOST_APP = process.env.APP_HOST;
 var app = express();
 
 var indexRouter = require("./src/routes/index.js");
-var usuarioRouter = require("./src/routes/usuarios");
+var usuarioRouter = require("./src/routes/usuarios.js");
+var ajudaRouter = require("./src/routes/ajuda.js")
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -23,6 +24,7 @@ app.use(cors());
 
 app.use("/", indexRouter);
 app.use("/usuarios", usuarioRouter);
+app.use("/forum", ajudaRouter);
 
 app.listen(PORTA_APP, function () {
     console.log(`

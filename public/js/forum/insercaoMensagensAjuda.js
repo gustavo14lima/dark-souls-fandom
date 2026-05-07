@@ -1,16 +1,11 @@
-function inserirMensagem(event) {
-    // Evita o comportamento padrão de recarregar a página pelo form
-    if (event) {
-        event.preventDefault();
-    }
-
+function inserirMensagem() {
     var mensagem = ipt_mensagem.value;  
     var id_usuario = sessionStorage.ID_USUARIO;
 
     console.log("Conteúdo da mensagem: ", mensagem);
     console.log("ID do usuário: ", id_usuario);
 
-    fetch("/usuarios/inserirAjuda", {
+    fetch("/forum/inserirAjuda", {
         method: "POST",
         headers: {
         "Content-Type": "application/json",
@@ -33,7 +28,7 @@ function inserirMensagem(event) {
 
 
 function listarMensagensAjuda() {
-    fetch("/usuarios/listarMensagensAjuda", {
+    fetch("/forum/listarMensagensAjuda", {
         method: "GET",
     })
         .then(function (resposta) {
