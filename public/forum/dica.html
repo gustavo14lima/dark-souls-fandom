@@ -6,7 +6,7 @@
     <title>Dark Souls Fandom</title>
     <link rel="stylesheet" href="../css/styles.css">
 </head>
-<body>
+<body onload="listarMensagensDicas()">
     
     <div class="header-home"></div>
 
@@ -19,47 +19,25 @@
                 <p class="sub-title">Descobriu algo novo? Venha contar sua descoberta!</p>
             </section>
             <section class="section-chat">
-                <section class="section-mensage">
-                    <div class="mensage user">
-                        <h2 class="user">User</h2>
-                        <p class="text-user"> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin in nulla  at nibh laoreet vulputate vel id libero. Vestibulum massa neque, luctus  at felis eget, porttitor fringilla dui</p>
-                    </div>
-
-                    <div class="mensage you">
-                        <h2 class="user">Você</h2>
-                        <p class="text-user"> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin in nulla  at nibh laoreet vulputate vel id libero. Vestibulum massa neque, luctus  at felis eget, porttitor fringilla dui</p>
-                    </div>
-
-                    <div class="mensage user">
-                        <h2 class="user">User</h2>
-                        <p class="text-user"> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin in nulla  at nibh laoreet vulputate vel id libero. Vestibulum massa neque, luctus  at felis eget, porttitor fringilla dui</p>
-                    </div>
-                    <div class="mensage user">
-                        <h2 class="user">User</h2>
-                        <p class="text-user"> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin in nulla  at nibh laoreet vulputate vel id libero. Vestibulum massa neque, luctus  at felis eget, porttitor fringilla dui</p>
-                    </div>
-
-                    <div class="mensage you">
-                        <h2 class="user">Você</h2>
-                        <p class="text-user"> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin in nulla  at nibh laoreet vulputate vel id libero. Vestibulum massa neque, luctus  at felis eget, porttitor fringilla dui</p>
-                    </div>
-
-                    <div class="mensage user">
-                        <h2 class="user">User</h2>
-                        <p class="text-user"> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin in nulla  at nibh laoreet vulputate vel id libero. Vestibulum massa neque, luctus  at felis eget, porttitor fringilla dui</p>
-                    </div>
+                <section class="section-mensage" id="container_mensage">
                 </section>
                 <section class="input">
-                    <input type="text" placeholder="Digite sua mensagem">
-                    <button>
+
+                <form onsubmit="inserirMensagem(); event.preventDefault();">
+                    <input type="text" placeholder="Digite sua mensagem" id="ipt_mensagem" required>
+                    <button type="submit">
                         <img src="../assets/imgs/enviar-input.png" alt="Imagem de enviar">
                     </button>
+                </form>
+
                 </section>
             </section>
         </div>
     </div>
 
     <script src="../js/componentesReutilizaveis.js"></script>
+
+    <script src="../js/forum/insercaoMensagensDicas.js"></script>
 
 </body>
 </html>
