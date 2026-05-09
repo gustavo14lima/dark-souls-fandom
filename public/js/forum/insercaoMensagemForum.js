@@ -1,0 +1,93 @@
+var topico_mensagem;
+
+if(window.location.pathname == `/forum/ajuda.html`){
+    topico_mensagem = 1;
+} else if(window.location.pathname == `/forum/dica.html`){
+    topico_mensagem = 2;
+} else if(window.location.pathname == `/forum/historia.html`){
+    topico_mensagem = 3;
+} else if(window.location.pathname == `/forum/build.html`){
+    topico_mensagem = 4;
+}
+
+function inserirMensagem() {
+    var mensagem = ipt_mensagem.value;  
+    var id_usuario = sessionStorage.ID_USUARIO;
+    
+    console.log("Conteúdo da mensagem: ", mensagem);
+    console.log("ID do usuário: ", id_usuario);
+
+    fetch("/forum/inserirMensagem", {
+        method: "POST",
+        headers: {
+        "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            mensagemUsuario: mensagem,
+            idUsuario: id_usuario,
+            topicoMensagem: topico_mensagem
+        }),
+    })
+        .then(function (resposta) {
+            console.log("resposta: ", resposta);
+            listarMensagens();
+        })
+        .catch(function (resposta) {
+            console.log(`#ERRO: ${resposta}`);
+        });
+
+    return false;
+};
+
+
+function listarMensagens() {
+    fetch(`/forum/listarMensagens/${topico_mensagem}`, {
+        method: "GET"
+    })
+        .then(function (resposta) {
+            if(resposta.ok){
+                resposta.json().then((mensagens) => {
+                    
+                    let containerMensage = document.getElementById("container_mensage");
+                    containerMensage.innerHTML = ""; 
+                    
+                    mensagens.forEach((mensagem) => {
+    
+                        if(mensagem.fk_usuario != sessionStorage.ID_USUARIO){
+                            containerMensage.innerHTML += `
+    
+                                <div class="mensage user">
+                                    <h2 class="user">${mensagem.nome_usuario}</h2>
+                                    <p class="text-user">
+                                        ${mensagem.texto}
+                                    </p>
+                                </div>
+                            `;
+                        } else {
+                                    containerMensage.innerHTML += `
+    
+                                <div class="mensage you">
+                                    <h2 class="user">${sessionStorage.NOME_USUARIO}</h2>
+                                    <p class="text-user">
+                                        ${mensagem.texto}
+                                    </p>
+                                </div>
+                            `;
+                        }
+    
+                    });
+                    rolarParaFinal();
+                });
+            } else {
+                console.log(resposta);
+            }
+        })
+        .catch(function (resposta) {
+            console.log(`#ERRO: ${resposta}`);
+        });
+};
+
+function rolarParaFinal() {
+    var containerMensage = document.getElementById("container_mensage");
+    containerMensage.scrollTop = containerMensage.scrollHeight;
+}

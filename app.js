@@ -14,10 +14,7 @@ var app = express();
 
 var indexRouter = require("./src/routes/index.js");
 var usuarioRouter = require("./src/routes/usuarios.js");
-var ajudaRouter = require("./src/routes/ajuda.js")
-var dicasRouter = require("./src/routes/dicas.js")
-var historiaRouter = require("./src/routes/historia.js")
-var buildsRouter = require("./src/routes/builds.js")
+var forumRouter = require("./src/routes/forum.js")
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -27,10 +24,7 @@ app.use(cors());
 
 app.use("/", indexRouter);
 app.use("/usuarios", usuarioRouter);
-app.use("/forum", ajudaRouter);
-app.use("/forum", dicasRouter);
-app.use("/forum", historiaRouter);
-app.use("/forum", buildsRouter);
+app.use("/forum", forumRouter);
 
 app.listen(PORTA_APP, function () {
     console.log(`
