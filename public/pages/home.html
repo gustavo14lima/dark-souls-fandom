@@ -4,14 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dark Souls Fandom - Home</title>
-    <link rel="stylesheet" href="css/styles.css">
+    
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/componentesReutilizaveis.css">
+    <link rel="stylesheet" href="../css/home.css">
 </head>
 <body>
 
         <header class="cor-primaria">
             <a href="home.html">
                 <figure>
-                    <img src="./assets/imgs/solaire-icon.png" alt="Icon do Solaire">
+                    <img src="../assets/imgs/solaire-icon.png" alt="Icon do Solaire">
                 </figure>
             </a>
             <nav>
@@ -20,7 +23,7 @@
                         <a href="#">Desenvolvedor</a>
                     </li>
                     <li>
-                        <a href="forum/forum.html">Fórum</a>
+                        <a href="../forum/forum.html">Fórum</a>
                     </li>
                     <li>
                         <a href="#">Dashboard</a>
@@ -28,10 +31,10 @@
                 </ul>
             </nav>
 
-            <button onclick="window.location.href='index.html'">
+            <button onclick="window.location.href='../index.html'">
                 <figure>
                     <h2>Saída</h2>
-                    <img src="./assets/imgs/icon-sair.png" alt="Icon de Sair">
+                    <img src="../assets/imgs/icon-sair.png" alt="Icon de Sair">
                 </figure>
             </button>
         </header>
@@ -40,7 +43,7 @@
         <h1>Bem-vindo(a), <span id="name_user"></span></h1>
 
         <div class="cards">
-            <div class="card" onclick="window.location.href='forum/forum.html'">
+            <div class="card" onclick="window.location.href='../forum/forum.html'">
                 <h2>Fórum</h2>
                 <p>Entre em nosso fórum e compartilhe suas dicas, suas dificuldades e suas experiências com os outros jogadores</p>
             </div>
@@ -54,7 +57,7 @@
 
     <div class="footer"></div>
 
-    <script src="js/componentesReutilizaveis.js"></script>
+    <script src="../js/componentesReutilizaveis.js"></script>
 
     <script>
         name_user.innerHTML = sessionStorage.NOME_USUARIO;        

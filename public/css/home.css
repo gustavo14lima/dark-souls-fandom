@@ -1,0 +1,60 @@
+/* Estilizando o arquivo home.html */
+.section-banner{
+    height: 77.7vh;
+    background: url('../assets/imgs/home-banner.png');
+    background-size: 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-direction: column;
+}
+
+.section-banner h1{
+    color: #FFF;
+    font-size: 64px;
+}
+
+.section-banner .cards {
+    height: 250px;
+    width: 70%;
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.section-banner .cards .card{
+    width: 400px;
+    height: 200px;
+    background-color: #222;
+    border-radius: 20px;
+    transition: 1s ease-in-out;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    cursor: pointer;
+}
+
+.section-banner .cards .card h2{
+    color: #D9CBA3;
+    border-bottom: 5px solid #D9CBA3;
+    width: fit-content;
+    text-align: center;
+    font-size: 32px;
+}
+
+.section-banner .cards .card p{
+    color: #FFF;
+    text-align: center;
+    width: 290px;
+}
+
+.section-banner .cards .card:hover{
+    transform: scale(1.1);
+    box-shadow: 0 0 5rem rgba(255, 255, 255, 0.3);
+}
+

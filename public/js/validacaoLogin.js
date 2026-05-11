@@ -42,7 +42,7 @@ function entrar() {
                 mensagem_erro.innerHTML = "Login realizado com sucesso! Você está sendo direcionado para a nossa home...";
 
                 setTimeout(function () {
-                    window.location = "../home.html";
+                    window.location = "home.html";
                 }, 2000); // apenas para exibir o loading
 
             });

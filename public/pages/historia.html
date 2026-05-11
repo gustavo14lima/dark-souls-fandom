@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dark Souls Fandom - História do Jogo</title>
 
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/componentesReutilizaveis.css">
+    <link rel="stylesheet" href="../css/historia.css">
+
 </head>
 <body>
     
@@ -15,7 +18,7 @@
         <div class="card">
             <button onclick="anteriorCard()">
                 <figure class="seta-esquerda">
-                    <img src="assets/imgs/seta-direita.png" alt="Imagem de uma seta para a direita">
+                    <img src="../assets/imgs/seta-direita.png" alt="Imagem de uma seta para a direita">
                 </figure>
             </button>
 
@@ -26,7 +29,7 @@
 
             <button onclick="proximoCard()">
                 <figure class="seta-direita">
-                    <img src="assets/imgs/seta-direita.png" alt="Imagem de uma seta para a direita">
+                    <img src="../assets/imgs/seta-direita.png" alt="Imagem de uma seta para a direita">
                 </figure>
             </button>
 
@@ -36,7 +39,7 @@
 
     <div class="footer"></div>
 
-    <script src="js/componentesReutilizaveis.js"></script>
+    <script src="../js/componentesReutilizaveis.js"></script>
     <script>
         let contador = 0;
         let titulo = document.querySelector(".titulo");

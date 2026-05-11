@@ -1,0 +1,84 @@
+/* Estilizando o login */
+
+.section-login{
+    height: 88.9vh;
+    background-image: url('../assets/imgs/undead-persistindo.png');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    padding-left: 7rem;
+    align-items: center;
+}
+
+.formulario{
+    width: 500px;
+    height: 600px;
+    background-color: #222;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 20px;
+}
+
+.formulario h1{
+    color: #D9CBA3;
+    border-bottom: 5px solid #D9CBA3;
+    width: fit-content;
+    margin-bottom: 1rem;
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.formulario input{
+    width: 400px;
+    height: 50px;
+    border-radius: 20px;
+    background-color: #D9CBA31A;
+    color: #FFF;
+    padding-left: 2rem;
+    border: 3px solid #D9CBA3;
+    margin: 2rem 0;
+}
+
+.formulario button{
+    width: 300px;
+    height: 50px;
+    background-color: #F2EDD5;
+    text-align: center;
+    border-radius: 20px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 1s ease-in-out;
+    margin-bottom: 1rem;
+}
+.formulario button:hover{
+    width: 360px;
+    height: 60px;
+}
+
+.formulario p,
+.formulario a{
+    color: #FFF;
+    transition: 1s ease-in-out;
+}
+
+.formulario a:hover{
+    font-size: 20px;
+}
+
+/* Estilizando o cadastro */
+
+.section-cadastro{
+    height: 88.9vh;
+    background-image: url('../assets/imgs/solaire-admirando-sol.png');
+
+    display: flex;
+    padding-left: 7rem;
+    align-items: center;
+}
+
+.section-cadastro .formulario input{
+    margin: 1rem 0;
+}

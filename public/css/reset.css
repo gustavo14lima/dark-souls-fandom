@@ -1,0 +1,20 @@
+/* Importando princípal fonte */
+@import url('https://fonts.googleapis.com/css2?family=Kaisei+Opti&display=swap');
+
+/* Reset básico */
+*{
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    list-style: none;
+    text-align: justify;
+    font-family: "Kaisei Opti", serif;
+}
+
+/* Definindo algumas cores principais */
+.cor-primaria{
+    background-color: #222;
+}
+.cor-segundaria{
+    background-color: #1b1a18;
+}

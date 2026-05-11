@@ -1,0 +1,14 @@
+/* Estilizando o sobre.html */
+.plano-de-fundo{
+    height: 100%;
+    background-image: url('../assets/imgs/undead-bonfire.png');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+}
+
+.plano-de-fundo main{
+    margin: auto;
+    padding: 2rem 0;
+    width: 80%;
+}

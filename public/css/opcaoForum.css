@@ -1,0 +1,102 @@
+/* Estilizando as telas de cada opção do fórum */
+.container-chat {
+    background-color: #2A2A2A;
+    height: 88.8vh;
+    width: 100%;
+}
+
+.container-chat .introduction{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.container-chat .introduction .section-introduction .title{
+    font-size: 36px;
+    color: #D9CBA3;
+    border-bottom: 5px solid #D9CBA3;
+    width: fit-content;
+    margin-bottom: 1rem;
+}
+
+.container-chat .introduction .section-introduction .sub-title{
+    width: 600px;
+    height: fit-content;
+    color: #FFF;
+    text-align: center;
+}
+.container-chat .introduction .section-chat {
+    width: 1200px;
+    height: 600px;
+    border-radius: 20px;
+    background-color: #222;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.container-chat .introduction .section-chat .section-mensage{
+    margin: 0 auto;
+    width: 90%;  
+    height: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow-y: auto;
+}
+
+.container-chat .introduction .section-chat .section-mensage .mensage{
+    width: 500px;
+    height: fit-content;
+    border-radius: 20px;
+    padding: 1.5rem;
+    background-color: #333;
+}
+
+.container-chat .introduction .section-chat .section-mensage .mensage .user{
+    color: #D9CBA3;
+}
+
+.container-chat .introduction .section-chat .section-mensage .mensage .text-user{
+    color: #FFF;
+    text-align: justify;
+}
+
+.container-chat .introduction .section-chat .section-mensage .you{
+    align-self: flex-end;
+}
+
+.container-chat .introduction .section-chat .input form{
+    display: flex;
+    gap: 1.5rem;
+}
+
+.container-chat .introduction .section-chat .input form input{
+    width: 85%;
+    min-height: 1rem;
+    border-radius: 2rem;
+    padding: 1rem;
+    border: 2px solid #D9CBA3;
+    background-color: #555;
+    color: #FFF;
+}
+
+.container-chat .introduction .section-chat .input form button{
+    border: none;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    cursor: pointer;
+    background-color: #999;
+}
+
+.container-chat .introduction .section-chat .input form button img{
+    width: 70%;
+    margin-right: 0.25rem;
+}

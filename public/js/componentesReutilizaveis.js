@@ -7,7 +7,7 @@ if(header != null){
         <header class="cor-primaria">
             <a href="index.html">
                 <figure>
-                    <img src="assets/imgs/solaire-icon.png" alt="Icon do Solaire">
+                    <img src="../assets/imgs/solaire-icon.png" alt="Icon do Solaire">
                 </figure>
             </a>
             <nav>
@@ -33,7 +33,7 @@ if(header != null){
 if(headerHome != null){
     headerHome.innerHTML = `
         <header class="cor-primaria">
-            <a href="../home.html">
+            <a href="../pages/home.html">
                 <figure>
                     <img src="../assets/imgs/solaire-icon.png" alt="Icon do Solaire">
                 </figure>
