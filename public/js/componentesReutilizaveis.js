@@ -47,7 +47,7 @@ if(headerHome != null){
                         <a href="../forum/forum.html">Fórum</a>
                     </li>
                     <li>
-                        <a href="#">Dashboard</a>
+                        <a href="../pages/dashboard.html">Dashboard</a>
                     </li>
                 </ul>
             </nav>
