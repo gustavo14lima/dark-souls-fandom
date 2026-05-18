@@ -56,6 +56,10 @@ main .section-grafics .grafic .title{
     font-size: 20px;
 }
 
+main .section-grafics .grafic .grafic-small{
+    width: 90%;
+}
+
 main .ranking-players{
     background-color: #333;
     width: 1400px;

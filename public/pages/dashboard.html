@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="../css/dasboard.css">
 
 </head>
-<body>
+<body onload="obterDadosGrafico()">
 
     <div class="header-home"></div>
 
@@ -18,7 +18,7 @@
         <section class="section-kpi">
             <div class="kpi">
                 <h2 class="title">Tópico mais discutido na semana</h2>
-                <p class="subtitle"></p>
+                <p class="subtitle" id="subtitle_topic"></p>
             </div>
             <div class="kpi">
                 <h2 class="title">Dia da semana com mais interatividade</h2>
@@ -33,6 +33,9 @@
         <section class="section-grafics">
             <div class="grafic">
                 <h2 class="title">Gráfico dos tópicos mais discutidos</h2>
+                <div class="grafic-small">
+                    <canvas id="myChartCanvas"></canvas>
+                </div>
             </div>
             <div class="grafic">
                 <h2 class="title">Gráfico do dia da semana com mais interatividade</h2>
@@ -53,5 +56,8 @@
     </main>
 
     <script src="../js/componentesReutilizaveis.js"></script>
+    <script src="../js/criacaoDashboard.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </body>
 </html>
