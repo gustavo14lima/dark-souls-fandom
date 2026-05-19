@@ -19,6 +19,7 @@ CREATE TABLE topico_comentario (
 CREATE TABLE comentario (
 	id_comentario INT PRIMARY KEY AUTO_INCREMENT,
     texto VARCHAR(200) NOT NULL,
+    dt_comentario DATETIME DEFAULT NOW(),
 	fk_usuario INT,
     fk_topico INT,
     CONSTRAINT ctFkUsuario FOREIGN KEY (fk_usuario) REFERENCES usuario (id_usuario),

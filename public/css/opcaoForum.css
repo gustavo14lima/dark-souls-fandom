@@ -58,11 +58,21 @@
 
 .container-chat .introduction .section-chat .section-mensage .mensage .user{
     color: #D9CBA3;
+    margin-bottom: 10px;
 }
 
 .container-chat .introduction .section-chat .section-mensage .mensage .text-user{
     color: #FFF;
     text-align: justify;
+}
+
+.container-chat .introduction .section-chat .section-mensage .mensage .text-time{
+    color: #D9CBA3;
+    margin-top: 10px;
+}
+
+.container-chat .introduction .section-chat .section-mensage .you .text-time{
+    text-align: right;
 }
 
 .container-chat .introduction .section-chat .section-mensage .you{

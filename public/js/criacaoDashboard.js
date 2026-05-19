@@ -1,12 +1,25 @@
 let proximaAtualizacao;
 
+// Variaveis para a contagem para a criação do gráfico e KPI do "Tópico mais discutido na semana"
 let contadorTopicosAjuda = 0;
 let contadorTopicosDicas = 0;
 let contadorTopicosHistoria = 0;
 let contadorTopicosBuilds = 0;
 
-let todosContadores = [];
-let maiorContador = 0;
+let todosTopicos = [];
+let maiorTopico = 0;
+
+// Variaveis para a contagem para a criação do gráfico e KPI do "Dia da semana com mais interatividade"
+let contadorSunday = 0;
+let contadorMonday = 0;
+let contadorTuesday = 0;
+let contadorWednesday = 0;
+let contadorThursday = 0;
+let contadorFriday = 0;
+let contadorSaturday = 0;
+
+let todosDias = [];
+let maiorDia = 0;
 
 // O gráfico é construído com três funções:
 // 1. obterDadosGrafico -> Traz dados do Banco de Dados para montar o gráfico da primeira vez
@@ -20,15 +33,17 @@ let maiorContador = 0;
 //     Se quiser alterar a busca, ajuste as regras de negócio em src/controllers
 //     Para ajustar o "select", ajuste o comando sql em src/models
 
+// Criação da Dashboard do "Tópico mais discutido na semana"
 function obterDadosGrafico() {
 
     let subtitleTopic = document.getElementById('subtitle_topic');
+    let subtitleDay = document.getElementById('subtitle_day');
 
     if (proximaAtualizacao != undefined) {
         clearTimeout(proximaAtualizacao);
     }
 
-    fetch(`/dashboard/ultimosDados`, { cache: 'no-store' }).then(function (response) {
+    fetch(`/dashboard/buscarComentarios`, { cache: 'no-store' }).then(function (response) {
         if (response.ok) {
             
             response.json().then(function (respostas) {
@@ -49,29 +64,101 @@ function obterDadosGrafico() {
                 console.log(`Total de comentários em História: ${contadorTopicosHistoria}`);
                 console.log(`Total de comentários em Builds: ${contadorTopicosBuilds}`);
 
-                todosContadores.push(contadorTopicosAjuda);
-                todosContadores.push(contadorTopicosDicas);
-                todosContadores.push(contadorTopicosHistoria);
-                todosContadores.push(contadorTopicosBuilds);
+                todosTopicos.push(contadorTopicosAjuda);
+                todosTopicos.push(contadorTopicosDicas);
+                todosTopicos.push(contadorTopicosHistoria);
+                todosTopicos.push(contadorTopicosBuilds);
                 
-                for(let i = 0; i < todosContadores.length; i++){
-                    if(todosContadores[i] > maiorContador){
-                        maiorContador = todosContadores[i]
+                for(let i = 0; i < todosTopicos.length; i++){
+                    if(todosTopicos[i] > maiorTopico){
+                        maiorTopico = todosTopicos[i]
                     }
                 }
                 
-                if(maiorContador == contadorTopicosAjuda){
+                if(maiorTopico == contadorTopicosAjuda){
                     subtitleTopic.innerHTML = `Ajuda`
-                } else if(maiorContador == contadorTopicosDicas){
+                } else if(maiorTopico == contadorTopicosDicas){
                     subtitleTopic.innerHTML = `Dicas`
-                } else if(maiorContador == contadorTopicosHistoria){
+                } else if(maiorTopico == contadorTopicosHistoria){
                     subtitleTopic.innerHTML = `História`
-                } else if(maiorContador == contadorTopicosBuilds){
+                } else if(maiorTopico == contadorTopicosBuilds){
                     subtitleTopic.innerHTML = `Builds`
                 }
 
-                plotarGrafico(respostas, contadorTopicosAjuda, contadorTopicosDicas, contadorTopicosHistoria, contadorTopicosBuilds);
+                plotarGraficoTopicoMaisDiscutido(respostas, contadorTopicosAjuda, contadorTopicosDicas, contadorTopicosHistoria, contadorTopicosBuilds);
 
+            });
+        } else {
+            console.error('Nenhum dado encontrado ou erro na API');
+        }
+    })
+        .catch(function (error) {
+            console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+        });
+
+    // Criação da Dashboard do "Dia da semana com mais interatividade"    
+    fetch(`/dashboard/buscarDiasDosComentarios`, { cache: 'no-store' }).then(function (response) {
+        if (response.ok) {
+            
+            response.json().then(function (respostas) {
+                respostas.forEach((resposta) => {
+                    if(resposta.dt_comentario == "Sunday"){
+                        contadorSunday ++;
+                    } else if(resposta.dt_comentario == "Monday"){
+                        contadorMonday ++;
+                    } else if(resposta.dt_comentario == "Tuesday"){
+                        contadorTuesday ++;
+                    } else if(resposta.dt_comentario == "Wednesday"){
+                        contadorWednesday ++;
+                    } else if(resposta.dt_comentario == "Thursday"){
+                        contadorThursday ++;
+                    } else if(resposta.dt_comentario == "Friday"){
+                        contadorFriday ++;
+                    } else if(resposta.dt_comentario == "Saturday"){
+                        contadorSaturday ++;
+                    }
+                });
+
+                console.log(`Total de comentário no Domingo é: ${contadorSunday}`);
+                console.log(`Total de comentário na Segunda-Feira é: ${contadorMonday}`);
+                console.log(`Total de comentário na Terça-Feira é: ${contadorTuesday}`);
+                console.log(`Total de comentário na Quarta-Feira é: ${contadorWednesday}`);
+                console.log(`Total de comentário na Quinta-Feira é: ${contadorThursday}`);
+                console.log(`Total de comentário na Sexta-Feira é: ${contadorFriday}`);
+                console.log(`Total de comentário no Sábado é: ${contadorSaturday}`);
+                
+                todosDias.push(contadorSunday);
+                todosDias.push(contadorMonday);
+                todosDias.push(contadorTuesday);
+                todosDias.push(contadorWednesday);
+                todosDias.push(contadorThursday);
+                todosDias.push(contadorFriday);
+                todosDias.push(contadorSaturday);
+                
+                
+                for(let i = 0; i < todosDias.length; i++){
+                    if(todosDias[i] > maiorDia){
+                        maiorDia = todosDias[i]
+                    }
+                }
+
+                if(maiorDia == contadorSunday){
+                    subtitleDay.innerHTML = `Domingo`
+                } else if(maiorDia == contadorMonday){
+                    subtitleDay.innerHTML = `Segunda-Feira`
+                } else if(maiorDia == contadorTuesday){
+                    subtitleDay.innerHTML = `Terça-Feira`
+                } else if(maiorDia == contadorWednesday){
+                    subtitleDay.innerHTML = `Quarta-Feira`
+                } else if(maiorDia == contadorThursday){
+                    subtitleDay.innerHTML = `Quinta-Feira`
+                } else if(maiorDia == contadorFriday){
+                    subtitleDay.innerHTML = `Sexta-Feira`
+                } else if(maiorDia == contadorSaturday){
+                    subtitleDay.innerHTML = `Sábado`
+                }
+
+                plotarGraficoDiaSemanaMaisDiscutido(respostas, contadorSunday, contadorMonday, contadorTuesday, contadorWednesday, contadorThursday, contadorFriday, contadorSaturday);
             });
         } else {
             console.error('Nenhum dado encontrado ou erro na API');
@@ -86,7 +173,7 @@ function obterDadosGrafico() {
 // // Esta função *plotarGrafico* usa os dados capturados na função anterior para criar o gráfico
 // // Configura o gráfico (cores, tipo, etc), materializa-o na página e, 
 // // A função *plotarGrafico* também invoca a função *atualizarGrafico*
-function plotarGrafico(resposta, valorAjuda, valorDicas, valorHistoria, valorBuilds) {
+function plotarGraficoTopicoMaisDiscutido(resposta, valorAjuda, valorDicas, valorHistoria, valorBuilds) {
 
     console.log('iniciando plotagem do gráfico...');
 
@@ -115,7 +202,7 @@ dados.datasets[0].data.push(valorHistoria);
 dados.datasets[0].data.push(valorBuilds);
 
     console.log('----------------------------------------------')
-    console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGrafico":')
+    console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGraficoTopicoMaisDiscutido":')
     console.log(resposta)
 
     // Inserindo valores recebidos em estrutura para plotar o gráfico
@@ -149,9 +236,79 @@ dados.datasets[0].data.push(valorBuilds);
 
     // Adicionando gráfico criado em div na tela
     let myChart = new Chart(
-        document.getElementById(`myChartCanvas`),
+        document.getElementById(`grafic-bar`),
         config
     );
+}
 
-    setInterval(() => obterDadosGrafico(), 2000);
+// // Esta função *plotarGrafico* usa os dados capturados na função anterior para criar o gráfico
+// // Configura o gráfico (cores, tipo, etc), materializa-o na página e, 
+// // A função *plotarGrafico* também invoca a função *atualizarGrafico*
+function plotarGraficoDiaSemanaMaisDiscutido(resposta, valorSunday, valorMonday, valorTuesday, valorWednesday, valorThursday, valorFriday, valorSaturday) {
+
+    console.log('iniciando plotagem do gráfico...');
+
+    // Criando estrutura para plotar gráfico - dados
+    let dados = {
+    labels: ['Domingo', 'Segunda-Feira', 'Terça-Feira', 'Quarta-Feira', 'Quinta-Feira', 'Sexta-Feira', 'Sábado'],
+    datasets: [{
+        label: '', 
+        data: [], 
+        fill: false,
+        borderWidth: 1,
+        backgroundColor: `#D9CBA3;`,
+        borderColor: '#FFF',
+    }]
+};
+
+// No seu loop ou inserção de dados, basta fazer isso:
+dados.datasets[0].data.push(valorSunday);
+dados.datasets[0].data.push(valorMonday);
+dados.datasets[0].data.push(valorTuesday);
+dados.datasets[0].data.push(valorWednesday);
+dados.datasets[0].data.push(valorThursday);
+dados.datasets[0].data.push(valorFriday);
+dados.datasets[0].data.push(valorSaturday);
+
+    console.log('----------------------------------------------')
+    console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGraficoDiaSemanaMaisDiscutido":')
+    console.log(resposta)
+
+    // Inserindo valores recebidos em estrutura para plotar o gráfico
+    for (i = 0; i < resposta.length; i++) {
+        dados.datasets[0].data.push(valorSunday);
+        dados.datasets[0].data.push(valorMonday);
+        dados.datasets[0].data.push(valorTuesday);
+        dados.datasets[0].data.push(valorWednesday);
+        dados.datasets[0].data.push(valorThursday);
+        dados.datasets[0].data.push(valorFriday);
+        dados.datasets[0].data.push(valorSaturday);
+    }
+
+    console.log('----------------------------------------------')
+    console.log('O gráfico será plotado com os respectivos valores:')
+    console.log('Labels:')
+    console.log(`Domingo, Segunda-Feira, Terça-Feira, Quarta-Feira, Quinta-Feira, Sexta-Feira, Sábado`)
+    console.log('Dados:')
+    console.log(dados.datasets)
+    console.log('----------------------------------------------')
+
+    // Criando estrutura para plotar gráfico - config
+    const config = {
+        type: 'line',
+        data: dados,
+        options: {
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+    };
+
+    // Adicionando gráfico criado em div na tela
+    let myChart = new Chart(
+        document.getElementById(`grafic-line`),
+        config
+    );
 }

@@ -61,6 +61,7 @@ function listarMensagens() {
                                     <p class="text-user">
                                         ${mensagem.texto}
                                     </p>
+                                    <p class="text-time">${mensagem.dt_formatada}</p>
                                 </div>
                             `;
                         } else {
@@ -71,6 +72,7 @@ function listarMensagens() {
                                     <p class="text-user">
                                         ${mensagem.texto}
                                     </p>
+                                    <p class="text-time">${mensagem.dt_formatada}</p>
                                 </div>
                             `;
                         }

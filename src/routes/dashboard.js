@@ -3,9 +3,12 @@ var router = express.Router();
 
 var dashboardController = require("../controllers/dashboardController.js");
 
-router.get("/ultimosDados", function (req, res) {
-    dashboardController.buscarDados(req, res);
+router.get("/buscarComentarios", function (req, res) {
+    dashboardController.buscarComentarios(req, res);
 });
 
+router.get("/buscarDiasDosComentarios", function(req, res) {
+    dashboardController.buscarDiasDosComentarios(req, res);
+});
 
 module.exports = router;
