@@ -5,7 +5,7 @@ let headerHome = document.querySelector('.header-home');
 if(header != null){
     header.innerHTML = `
         <header class="cor-primaria">
-            <a href="index.html">
+            <a href="../index.html">
                 <figure>
                     <img src="../assets/imgs/solaire-icon.png" alt="Icon do Solaire">
                 </figure>

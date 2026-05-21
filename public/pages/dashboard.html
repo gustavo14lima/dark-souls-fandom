@@ -26,7 +26,7 @@
             </div>
             <div class="kpi">
                 <h2 class="title">Jogador com mais interatividade</h2>
-                <p class="subtitle"></p>
+                <p class="subtitle" id="subtitle_player"></p>
             </div>
         </section>
 
@@ -46,7 +46,13 @@
         </section>
 
         <section class="ranking-players">
-            <h2 class="title">Ranking dos jogadores mais ativos</h2>
+            <h2 class="title">Ranking dos Top 10 jogadores mais ativos</h2>
+
+            <div class="explanation">
+                <div class="rectangle"></div>
+                <h2>Você</h2>
+            </div>
+
             <table>
                 <tr>
                     <th>N° do Ranking</th>
@@ -54,6 +60,7 @@
                     <th>Tópico que mais conversou</th>
                     <th>Quantidade de vezes que falou</th>
                 </tr>
+                <tbody id="table-players"></tbody>
             </table>
         </section>
     </main>

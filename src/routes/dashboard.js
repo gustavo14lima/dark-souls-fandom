@@ -11,4 +11,12 @@ router.get("/buscarDiasDosComentarios", function(req, res) {
     dashboardController.buscarDiasDosComentarios(req, res);
 });
 
+router.get("/buscarUsuariosMaisInterativos", function(req, res) {
+    dashboardController.buscarUsuariosMaisInterativos(req, res);
+});
+
+router.get("/buscarUsuarioAtual/:nome_usuario", function(req, res) {
+    dashboardController.buscarUsuarioAtual(req, res);
+});
+
 module.exports = router;

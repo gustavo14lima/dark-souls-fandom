@@ -18,7 +18,7 @@ CREATE TABLE topico_comentario (
 -- Criando a tabela 'comentario' para armazenar os comentários do usuário de acordo com o fórum
 CREATE TABLE comentario (
 	id_comentario INT PRIMARY KEY AUTO_INCREMENT,
-    texto VARCHAR(200) NOT NULL,
+    texto TEXT NOT NULL,
     dt_comentario DATETIME DEFAULT NOW(),
 	fk_usuario INT,
     fk_topico INT,

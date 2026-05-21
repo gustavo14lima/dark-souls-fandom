@@ -63,12 +63,35 @@ main .section-grafics .grafic .grafic-small{
 main .ranking-players{
     background-color: #333;
     width: 1400px;
+    height: fit-content;
+    padding-bottom: 2rem;
     border-radius: 20px;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     margin: 0px auto;
+}
+
+main .ranking-players .explanation{
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    margin-top: -2rem;
+}
+
+main .ranking-players .explanation .rectangle{
+    width: 40px;
+    height: 40px;
+    box-shadow: 
+        7px  7px 5px #FFF,
+        -7px -7px 5px #FFF,  
+        7px -7px 5px #FFF,
+        -7px  7px 5px #FFF;
+}
+
+main .ranking-players .explanation h2{
+    color: #D9CBA3;
 }
 
 main .ranking-players .title{
@@ -107,4 +130,12 @@ main .ranking-players table td {
 main .ranking-players table th:last-child,
 main .ranking-players table td:last-child {
     border-right: none;
+}
+
+main .ranking-players .section-user {
+    box-shadow: 
+        10px  10px 5px #FFF,
+        -10px -10px 5px #FFF,  
+        10px -10px 5px #FFF,
+        -10px  10px 5px #FFF;
 }

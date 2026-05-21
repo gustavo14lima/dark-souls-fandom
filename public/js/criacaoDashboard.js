@@ -21,6 +21,39 @@ let contadorSaturday = 0;
 let todosDias = [];
 let maiorDia = 0;
 
+// Variaveis para a contagem e criação da tabela e KPI do "Jogador com mais interatividade"
+let rankingPlayer = 1;
+let maiorPlayer = 0;
+
+// Variaveis para a descoberta da coluna "Tópico que mais conversou"
+let valorDoTopicoMaisDiscutido = 0;
+let arrayDosTopicos = [];
+let rankingVoce = 0;
+
+function descobrirTopicoMaisConversadoUsuario(ajuda, dicas, historia, build) {
+    arrayDosTopicos.push(ajuda);
+    arrayDosTopicos.push(dicas);
+    arrayDosTopicos.push(historia);
+    arrayDosTopicos.push(build);
+
+    
+    for(let i = 0; i < arrayDosTopicos.length; i++){
+        if(arrayDosTopicos[i] > valorDoTopicoMaisDiscutido) {
+            valorDoTopicoMaisDiscutido = arrayDosTopicos[i];
+        }
+    };
+    
+    if(valorDoTopicoMaisDiscutido == ajuda){
+        return `Ajuda`
+    } else if(valorDoTopicoMaisDiscutido == dicas){
+        return `Dicas`
+    } else if(valorDoTopicoMaisDiscutido == historia){
+        return `História`
+    } else if(valorDoTopicoMaisDiscutido == build){
+        return `Builds`
+    }
+};
+
 // O gráfico é construído com três funções:
 // 1. obterDadosGrafico -> Traz dados do Banco de Dados para montar o gráfico da primeira vez
 // 2. plotarGrafico -> Monta o gráfico com os dados trazidos e exibe em tela
@@ -35,9 +68,11 @@ let maiorDia = 0;
 
 // Criação da Dashboard do "Tópico mais discutido na semana"
 function obterDadosGrafico() {
-
     let subtitleTopic = document.getElementById('subtitle_topic');
     let subtitleDay = document.getElementById('subtitle_day');
+    let subtitlePlayer = document.getElementById('subtitle_player');
+
+    let tablePlayers = document.getElementById('table-players');
 
     if (proximaAtualizacao != undefined) {
         clearTimeout(proximaAtualizacao);
@@ -84,6 +119,7 @@ function obterDadosGrafico() {
                 } else if(maiorTopico == contadorTopicosBuilds){
                     subtitleTopic.innerHTML = `Builds`
                 }
+
 
                 plotarGraficoTopicoMaisDiscutido(respostas, contadorTopicosAjuda, contadorTopicosDicas, contadorTopicosHistoria, contadorTopicosBuilds);
 
@@ -168,6 +204,74 @@ function obterDadosGrafico() {
             console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
         });
 
+    // Criando a tabela de "Jogador com mais interatividade"
+    fetch(`/dashboard/buscarUsuariosMaisInterativos`, { cache: 'no-store'}).then(function (response) {
+        if(response.ok){
+            response.json().then(function (respostas) {
+                for(let i = 0; i < respostas.length; i++){
+                    if(maiorPlayer < respostas[i].contagem_topico){
+                        maiorPlayer = respostas[i].contagem_topico;
+                    }
+                }
+                respostas.forEach((resposta) => {
+                    if(rankingPlayer <= 10){
+                        tablePlayers.innerHTML += `
+                            <tr>
+                                <th>${rankingPlayer}</th>
+                                <th>${resposta.nome_usuario}</th>
+                                <th>${descobrirTopicoMaisConversadoUsuario(resposta.contagem_ajuda, resposta.contagem_dica, resposta.contagem_historia, resposta.contagem_builds)}</th>
+                                <th>${resposta.contagem_topico}</th>
+                            </tr>
+                        `
+                    }
+                    if(resposta.nome_usuario == sessionStorage.NOME_USUARIO){
+                        rankingVoce = rankingPlayer;
+                    }
+
+                    rankingPlayer ++;                
+                });
+                
+
+                for(let i = 0; i < respostas.length; i++){
+                    if(respostas[i].contagem_topico == maiorPlayer){
+                        subtitlePlayer.innerHTML = respostas[i].nome_usuario;
+                    }
+                }
+
+            });
+        } else {
+            console.error('A reposta não deu ok');
+        }
+        // Obter a posição do usuário no ranking de jogadores
+        fetch(`/dashboard/buscarUsuarioAtual/${sessionStorage.NOME_USUARIO}`, { cache: 'no-store'}).then(function (response) {        
+            if(response.ok){
+                response.json().then(function (respostas) {
+                    respostas.forEach((resposta) => {
+                        tablePlayers.innerHTML += `
+                            <tr class="section-user">
+                                <th>${rankingVoce}</th>
+                                <th>${resposta.nome_usuario}</th>
+                                <th>${descobrirTopicoMaisConversadoUsuario(resposta.contagem_ajuda, resposta.contagem_dica, resposta.contagem_historia, resposta.contagem_builds)}</th>
+                                <th>${resposta.contagem_topico}</th>
+                            </tr>
+                        `                    
+                        console.log(`As contagens de ajuda: ${resposta.contagem_ajuda}`);
+                        console.log(`As contagens de dica: ${resposta.contagem_dica}`);
+                        console.log(`As contagens de historia: ${resposta.contagem_historia}`);
+                        console.log(`As contagens de builds: ${resposta.contagem_builds}`);
+                    });
+                });
+            } else {
+                console.error('A reposta não deu ok');
+            }
+        })
+        .catch(function (error) {
+            console.error(`Erro na obtenção dos dados para a tabela: ${error.message}`);
+        });
+    })
+    .catch(function (error) {
+        console.error(`Erro na obtenção dos dados para a tabela: ${error.message}`);
+    });
 }
 
 // // Esta função *plotarGrafico* usa os dados capturados na função anterior para criar o gráfico
@@ -311,4 +415,4 @@ dados.datasets[0].data.push(valorSaturday);
         document.getElementById(`grafic-line`),
         config
     );
-}
+};

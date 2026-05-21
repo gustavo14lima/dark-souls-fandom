@@ -24,7 +24,82 @@ function buscarDiasDosComentarios() {
     return database.executar(instrucaoSql);
 };
 
+function buscarUsuariosMaisInterativos() {
+    var instrucaoSql = `
+        SELECT
+            u.nome_usuario,
+            COUNT(c.fk_topico) AS contagem_topico,
+            (SELECT
+                COUNT(c.fk_topico)
+            FROM comentario AS c
+            JOIN usuario AS u ON c.fk_usuario = u.id_usuario
+            WHERE c.fk_topico = 1) AS contagem_ajuda,
+            (SELECT
+                COUNT(c.fk_topico)
+            FROM comentario AS c
+            JOIN usuario AS u ON c.fk_usuario = u.id_usuario
+            WHERE c.fk_topico = 2) AS contagem_dica,
+            (SELECT
+                COUNT(c.fk_topico)
+            FROM comentario AS c
+            JOIN usuario AS u ON c.fk_usuario = u.id_usuario
+            WHERE c.fk_topico = 3) AS contagem_historia,
+            (SELECT
+                COUNT(c.fk_topico)
+            FROM comentario AS c
+            JOIN usuario AS u ON c.fk_usuario = u.id_usuario
+            WHERE c.fk_topico = 4) AS contagem_builds
+        FROM usuario AS u
+        LEFT JOIN comentario AS c ON u.id_usuario = fk_usuario
+        LEFT JOIN topico_comentario AS tc ON tc.id_topico = c.fk_topico
+        WHERE WEEK(c.dt_comentario) = WEEK(NOW())
+        GROUP BY u.nome_usuario
+        ORDER BY contagem_topico DESC;
+    `
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+};
+
+function buscarUsuarioAtual(nome_usuario){
+    var instrucaoSql = `
+        SELECT
+            u.nome_usuario,
+            COUNT(c.fk_topico) AS contagem_topico,
+            (SELECT
+                COUNT(c.fk_topico)
+            FROM comentario AS c
+            JOIN usuario AS u ON c.fk_usuario = u.id_usuario
+            WHERE c.fk_topico = 1) AS contagem_ajuda,
+            (SELECT
+                COUNT(c.fk_topico)
+            FROM comentario AS c
+            JOIN usuario AS u ON c.fk_usuario = u.id_usuario
+            WHERE c.fk_topico = 2) AS contagem_dica,
+            (SELECT
+                COUNT(c.fk_topico)
+            FROM comentario AS c
+            JOIN usuario AS u ON c.fk_usuario = u.id_usuario
+            WHERE c.fk_topico = 3) AS contagem_historia,
+            (SELECT
+                COUNT(c.fk_topico)
+            FROM comentario AS c
+            JOIN usuario AS u ON c.fk_usuario = u.id_usuario
+            WHERE c.fk_topico = 4) AS contagem_builds
+        FROM usuario AS u
+        JOIN comentario AS c ON u.id_usuario = c.fk_usuario
+        JOIN topico_comentario AS tc ON tc.id_topico = c.fk_topico
+        WHERE WEEK(c.dt_comentario) = WEEK(NOW()) AND u.nome_usuario LIKE '${nome_usuario}'
+        GROUP BY u.nome_usuario
+        LIMIT 1;
+    `
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     buscarComentarios,
-    buscarDiasDosComentarios
+    buscarDiasDosComentarios,
+    buscarUsuariosMaisInterativos,
+    buscarUsuarioAtual
 };
