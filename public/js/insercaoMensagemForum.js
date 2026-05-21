@@ -10,8 +10,10 @@ if(window.location.pathname == `/forum/ajuda.html`){
     topico_mensagem = 4;
 }
 
+const inputMensagem = document.getElementById('ipt_mensagem');
+
 function inserirMensagem() {
-    var mensagem = ipt_mensagem.value;  
+    var mensagem = inputMensagem.value;  
     var id_usuario = sessionStorage.ID_USUARIO;
     
     console.log("Conteúdo da mensagem: ", mensagem);
@@ -30,6 +32,7 @@ function inserirMensagem() {
     })
         .then(function (resposta) {
             console.log("resposta: ", resposta);
+            inputMensagem.value = "";
             listarMensagens();
         })
         .catch(function (resposta) {
