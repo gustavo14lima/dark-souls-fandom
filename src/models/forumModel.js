@@ -16,6 +16,7 @@ function listarMensagens(topico_mensagem){
 
   var instrucaoSql = `
     SELECT 
+        id_comentario,
         texto, 
         fk_usuario, 
         fk_topico, 

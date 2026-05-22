@@ -1,0 +1,80 @@
+.section-modal{
+    width: 50%;
+    height: 45%;
+    border-radius: 20px;
+    background-color: #222;
+    border: 5px solid #D9CBA3;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+
+    position: fixed;
+    top: 50%;
+    left: 49%;
+    transform: translate(-50%, -50%);
+}
+
+.section-modal .section-text{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 1rem;
+}
+
+.section-modal .section-text h2{
+    color: #D9CBA3;
+    border-bottom: 5px solid #D9CBA3;
+    width: fit-content;
+}
+
+.section-modal .section-text p{
+    color: #FFF;
+}
+
+.section-modal .options-button,
+.section-modal .options-button .action-buttons{
+    display: flex;
+    justify-content: space-around;
+    gap: 2rem;
+}
+
+.section-modal .options-button{ width: 100%; }
+.section-modal .options-button .action-buttons{ width: 60%; }
+
+.section-modal .options-button .clone-section-modal{
+    background-color: #333;
+    border: none;
+    color: #D9CBA3;
+    font-size: 1rem;
+    font-weight: 900;
+    width: 20%;
+    height: 60px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 1s ease-in-out;
+    cursor: pointer;
+}
+
+.section-modal .options-button .action-buttons button{
+    background-color: #1B1A18;
+    border: none;
+    color: #D9CBA3;
+    font-size: 1rem;
+    font-weight: 900;
+    width: 60%;
+    height: 60px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 1s ease-in-out;
+    cursor: pointer;
+}
+
+
+.section-modal .options-button .action-buttons button:hover{
+    font-size: 20px;
+    color: #FFF;
+    transform: scale(1.2);
+}

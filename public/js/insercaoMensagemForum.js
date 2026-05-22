@@ -68,21 +68,26 @@ function listarMensagens() {
                                 </div>
                             `;
                         } else {
-                                    containerMensage.innerHTML += `
-    
-                                <div class="mensage you">
-                                    <h2 class="user">${sessionStorage.NOME_USUARIO}</h2>
+                            idMensagem = mensagem.id_comentario;
+
+                            containerMensage.innerHTML += `
+                                <div class="mensage you" id="mensage">
+                                    <div class="section-up">
+                                        <h2 class="user">${sessionStorage.NOME_USUARIO}</h2>
+                                        <img onclick="abrirModal(${mensagem.id_comentario})" src="../assets/imgs/clipe-de-papel.png" alt="Clipe de papel" id="open-modal">
+                                    </div>
                                     <p class="text-user">
                                         ${mensagem.texto}
                                     </p>
                                     <p class="text-time">${mensagem.dt_formatada}</p>
                                 </div>
-                            `;
+                            `;                        
                         }
-    
                     });
+
                     rolarParaFinal();
-                });
+
+                    });
             } else {
                 console.log(resposta);
             }
@@ -93,6 +98,6 @@ function listarMensagens() {
 };
 
 function rolarParaFinal() {
-    var containerMensage = document.getElementById("container_mensage");
+    let containerMensage = document.getElementById("container_mensage");
     containerMensage.scrollTop = containerMensage.scrollHeight;
-}
+};
