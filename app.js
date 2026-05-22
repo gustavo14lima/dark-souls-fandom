@@ -16,6 +16,7 @@ var indexRouter = require("./src/routes/index.js");
 var usuarioRouter = require("./src/routes/usuarios.js");
 var forumRouter = require("./src/routes/forum.js");
 var dashboardRouter = require("./src/routes/dashboard.js");
+var modalRouter = require("./src/routes/modal.js")
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -27,6 +28,7 @@ app.use("/", indexRouter);
 app.use("/usuarios", usuarioRouter);
 app.use("/forum", forumRouter);
 app.use("/dashboard", dashboardRouter);
+app.use("/modal", modalRouter);
 
 app.listen(PORTA_APP, function () {
     console.log(`

@@ -1,6 +1,9 @@
 let header = document.querySelector('.header');
 let footer = document.querySelector('.footer');
 let headerHome = document.querySelector('.header-home');
+let modalForum = document.querySelector('.modal-forum');
+let modalAtualizer = document.querySelector('.modal-atualizar');
+let alerta = document.querySelector('.alerta');
 
 if(header != null){
     header.innerHTML = `
@@ -67,5 +70,51 @@ if(footer != null){
         <footer class="cor-primaria">
             <h2>Todos os direitos reservados - © 2026 <a href="https://github.com/gustavoLimaAraujo">gustavoLimaAraujo</a></h2>
         </footer>
+    `
+}
+
+if(modalForum != null){
+    modalForum.innerHTML = `
+    <section id="modal" class="section-modal" style="display: none;">
+        <div class="section-text">
+            <h2>Gostaria de fazer alguma alteração na sua mensagem?</h2>
+            <p>Você pode editar a mensagem ou deletar a mensagem escolhida!</p>
+        </div>
+        <div class="options-button">
+            <div class="action-buttons">
+                <button>Deletar Mensagem</button>
+                <button onclick="abrirAtualizarMensagem()">Atualizar Mensagem</button>
+            </div>
+
+            <button class="clone-section-modal" id="clone-modal" onclick="fecharModal()">Fechar</button>
+        </div>
+    </section>
+    `
+};
+
+if(modalAtualizer != null){
+    modalAtualizer.innerHTML = `
+        <section id="modal-atualizar" class="section-modal" style="display: none;">
+            <div class="section-text">
+                <h2>Insira o texto para atualizar a sua mensagem:</h2>
+                <p>Escreva o seu texto abaixo para que sua mensagem seja atualizada: </p>
+            </div>
+            <input type="text" id="ipt_atualizar_mensagem" placeholder="Digite a mensagem que quer atualizar">
+
+            <div class = "buttons-update">
+                <button class="button-update" onclick="atualizarMensagem()">Atualizar</button>
+                <button class="close-update" onclick="fecharAtualizarMensagem()">Fechar</button>
+            </div>
+        </section>
+    `
+};
+
+if(alerta != null){
+    alerta.innerHTML += `
+        <div class="alerta_erro">
+            <div class="card_erro" id="cardErro">
+                <span id="mensagem_erro"></span>
+            </div>
+        </div>
     `
 }

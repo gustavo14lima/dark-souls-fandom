@@ -76,5 +76,55 @@
 .section-modal .options-button .action-buttons button:hover{
     font-size: 20px;
     color: #FFF;
-    transform: scale(1.2);
+    transform: scale(1.05);
+}
+
+.section-modal .buttons-update{
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.section-modal input{
+    width: 85%;
+    min-height: 1rem;
+    border-radius: 2rem;
+    padding: 1rem;
+    border: 2px solid #D9CBA3;
+    background-color: #555;
+    color: #FFF;
+}
+
+.section-modal .buttons-update .button-update{
+    background-color: #1B1A18;
+    border: none;
+    color: #D9CBA3;
+    font-size: 1rem;
+    font-weight: 900;
+    width: 40%;
+    height: 60px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 1s ease-in-out;
+    cursor: pointer;
+}
+
+.section-modal .buttons-update .close-update{
+    background-color: #333;
+    border: none;
+    color: #D9CBA3;
+    font-size: 1rem;
+    font-weight: 900;
+    width: 20%;
+    height: 60px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 1s ease-in-out;
+    cursor: pointer;
+}
+
+.section-modal .buttons-update button:hover{
+    font-size: 20px;
+    color: #FFF;
+    transform: scale(1.05);
 }

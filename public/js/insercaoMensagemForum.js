@@ -30,14 +30,14 @@ function inserirMensagem() {
             topicoMensagem: topico_mensagem
         }),
     })
-        .then(function (resposta) {
-            console.log("resposta: ", resposta);
-            inputMensagem.value = "";
-            listarMensagens();
-        })
-        .catch(function (resposta) {
-            console.log(`#ERRO: ${resposta}`);
-        });
+    .then(function (resposta) {
+        console.log("resposta: ", resposta);
+        inputMensagem.value = "";
+        listarMensagens();
+    })
+    .catch(function (resposta) {
+        console.log(`#ERRO: ${resposta}`);
+    });
 
     return false;
 };
@@ -68,8 +68,6 @@ function listarMensagens() {
                                 </div>
                             `;
                         } else {
-                            idMensagem = mensagem.id_comentario;
-
                             containerMensage.innerHTML += `
                                 <div class="mensage you" id="mensage">
                                     <div class="section-up">
