@@ -11,4 +11,8 @@ router.get("/listarMensagens/:topico_mensagem", function (req, res) {
     forumController.listarMensagens(req, res);
 });
 
+router.get("/contadorMensagensTopico/:topico_mensagem", function (req, res) {
+    forumController.contadorMensagensTopico(req, res);
+});
+
 module.exports = router;

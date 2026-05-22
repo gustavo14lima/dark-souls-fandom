@@ -1,4 +1,5 @@
 var topico_mensagem;
+var contagemTopico;
 
 if(window.location.pathname == `/forum/ajuda.html`){
     topico_mensagem = 1;
@@ -30,14 +31,14 @@ function inserirMensagem() {
             topicoMensagem: topico_mensagem
         }),
     })
-    .then(function (resposta) {
-        console.log("resposta: ", resposta);
-        inputMensagem.value = "";
-        listarMensagens();
-    })
-    .catch(function (resposta) {
-        console.log(`#ERRO: ${resposta}`);
-    });
+        .then(function (resposta) {
+            console.log("resposta: ", resposta);
+            inputMensagem.value = "";
+            listarMensagens();
+        })
+        .catch(function (resposta) {
+            console.log(`#ERRO: ${resposta}`);
+        });
 
     return false;
 };
@@ -47,55 +48,81 @@ function listarMensagens() {
     fetch(`/forum/listarMensagens/${topico_mensagem}`, {
         method: "GET"
     })
-        .then(function (resposta) {
-            if(resposta.ok){
-                resposta.json().then((mensagens) => {
-                    
-                    let containerMensage = document.getElementById("container_mensage");
-                    containerMensage.innerHTML = ""; 
-                    
-                    mensagens.forEach((mensagem) => {
-    
-                        if(mensagem.fk_usuario != sessionStorage.ID_USUARIO){
-                            containerMensage.innerHTML += `
-    
-                                <div class="mensage user">
-                                    <h2 class="user">${mensagem.nome_usuario}</h2>
-                                    <p class="text-user">
-                                        ${mensagem.texto}
-                                    </p>
-                                    <p class="text-time">${mensagem.dt_formatada}</p>
-                                </div>
-                            `;
-                        } else {
-                            containerMensage.innerHTML += `
-                                <div class="mensage you" id="mensage">
-                                    <div class="section-up">
-                                        <h2 class="user">${sessionStorage.NOME_USUARIO}</h2>
-                                        <img onclick="abrirModal(${mensagem.id_comentario})" src="../assets/imgs/clipe-de-papel.png" alt="Clipe de papel" id="open-modal">
-                                    </div>
-                                    <p class="text-user">
-                                        ${mensagem.texto}
-                                    </p>
-                                    <p class="text-time">${mensagem.dt_formatada}</p>
-                                </div>
-                            `;                        
-                        }
-                    });
+    .then(function (resposta) {
+        if(resposta.ok){
+            resposta.json().then((mensagens) => {
+                
+                let containerMensage = document.getElementById("container_mensage");
+                containerMensage.innerHTML = ""; 
+                
+                mensagens.forEach((mensagem) => {
 
-                    rolarParaFinal();
+                    if(mensagem.fk_usuario != sessionStorage.ID_USUARIO){
+                        containerMensage.innerHTML += `
 
-                    });
-            } else {
-                console.log(resposta);
-            }
-        })
-        .catch(function (resposta) {
-            console.log(`#ERRO: ${resposta}`);
-        });
+                            <div class="mensage user">
+                                <h2 class="user">${mensagem.nome_usuario}</h2>
+                                <p class="text-user">
+                                    ${mensagem.texto}
+                                </p>
+                                <p class="text-time">${mensagem.dt_formatada}</p>
+                            </div>
+                        `;
+                    } else {
+                        containerMensage.innerHTML += `
+                            <div class="mensage you" id="mensage">
+                                <div class="section-up">
+                                    <h2 class="user">${sessionStorage.NOME_USUARIO}</h2>
+                                    <img onclick="abrirModal(${mensagem.id_comentario})" src="../assets/imgs/clipe-de-papel.png" alt="Clipe de papel" id="open-modal">
+                                </div>
+                                <p class="text-user">
+                                    ${mensagem.texto}
+                                </p>
+                                <p class="text-time">${mensagem.dt_formatada}</p>
+                            </div>
+                        `;                        
+                    }
+                });
+
+                rolarParaFinal();
+
+                });
+        } else {
+            console.log(resposta);
+        }
+    })
+    .catch(function (resposta) {
+        console.log(`#ERRO: ${resposta}`);
+    });
 };
 
 function rolarParaFinal() {
     let containerMensage = document.getElementById("container_mensage");
     containerMensage.scrollTop = containerMensage.scrollHeight;
 };
+
+function contarMensagens() {
+    fetch(`/forum/contadorMensagensTopico/${topico_mensagem}`, {
+        method: "GET"
+    })
+    .then(function (resultados) {
+        if(resultados.ok){
+            resultados.json().then((respostas) => {
+                respostas.forEach((resposta) => {
+                    console.log(contagemTopico);
+                    console.log(resposta.contagem);
+                    
+                    if(contagemTopico < resposta.contagem){
+                        listarMensagens();
+                    } else {
+                        contarMensagens();
+                    }
+
+                    contagemTopico = resposta.contagem;
+                })
+            });
+        }
+    })
+};
+
+setInterval(() => contarMensagens(), 2000);

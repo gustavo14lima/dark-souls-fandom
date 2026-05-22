@@ -41,7 +41,16 @@ function listarMensagens(req, res) {
     });
 }
 
+function contadorMensagensTopico(req, res) {    
+    var topicoMensagem = req.params.topico_mensagem;
+
+    forumModel.contadorMensagensTopico(topicoMensagem).then((resultado) => {
+        res.status(200).json(resultado);
+    });
+}
+
 module.exports = {
     inserirMensagem,
-    listarMensagens
+    listarMensagens,
+    contadorMensagensTopico
 }

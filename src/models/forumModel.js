@@ -31,8 +31,21 @@ function listarMensagens(topico_mensagem){
   return database.executar(instrucaoSql);
 }
 
+function contadorMensagensTopico(topico_mensagem){
+    var instrucaoSql = `
+    SELECT
+        COUNT(*) AS contagem
+    FROM comentario
+    WHERE fk_topico = ${topico_mensagem}
+    GROUP BY fk_topico;
+    `
+
+  return database.executar(instrucaoSql);
+}
+
 
 module.exports = {
     inserirMensagem,
-    listarMensagens
+    listarMensagens,
+    contadorMensagensTopico
 };
