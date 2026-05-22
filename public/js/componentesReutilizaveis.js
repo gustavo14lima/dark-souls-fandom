@@ -4,6 +4,7 @@ let headerHome = document.querySelector('.header-home');
 let modalForum = document.querySelector('.modal-forum');
 let modalAtualizer = document.querySelector('.modal-atualizar');
 let alerta = document.querySelector('.alerta');
+let modalDeletar = document.querySelector('.modal-deletar')
 
 if(header != null){
     header.innerHTML = `
@@ -82,7 +83,7 @@ if(modalForum != null){
         </div>
         <div class="options-button">
             <div class="action-buttons">
-                <button>Deletar Mensagem</button>
+                <button onclick="confirmacaoDeletar()">Deletar Mensagem</button>
                 <button onclick="abrirAtualizarMensagem()">Atualizar Mensagem</button>
             </div>
 
@@ -104,6 +105,23 @@ if(modalAtualizer != null){
             <div class = "buttons-update">
                 <button class="button-update" onclick="atualizarMensagem()">Atualizar</button>
                 <button class="close-update" onclick="fecharAtualizarMensagem()">Fechar</button>
+            </div>
+        </section>
+    `
+};
+
+if(modalDeletar != null){
+    modalDeletar.innerHTML = `
+        <section id="modal-deletar" class="section-modal" style="display: none;">
+            <div class="section-text">
+                <h2>Tem certeza de que deseja excluir esta mensagem?</h2>
+                <p>Algum jogador pode sentir falta de sua mensagem... </p>
+                <p>Você a perderá perde-la para todo o sempre... </p>
+            </div>
+
+            <div class = "buttons-update">
+                <button class="button-update" onclick="deletarMensagem()">Deletar</button>
+                <button class="close-update" onclick="fecharConfirmacaoDeletar()">Fechar</button>
             </div>
         </section>
     `

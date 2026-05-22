@@ -7,25 +7,25 @@ async function abrirModal(id) {
     modal.style.display = "flex";
 };
 
-async function fecharModal() {
-    let modal = await document.getElementById('modal');
+function fecharModal() {
+    let modal = document.getElementById('modal');
     modal.style.display = "none";
 }
 
-async function abrirAtualizarMensagem() {
-    let modal = await document.getElementById("modal");
+function abrirAtualizarMensagem() {
+    let modal = document.getElementById("modal");
     modal.style.display = "none";
 
     let modalAtualizer = document.getElementById("modal-atualizar");
     modalAtualizer.style.display = "flex";
 }
 
-async function fecharAtualizarMensagem() {
+function fecharAtualizarMensagem() {
     let modalAtualizer = document.getElementById("modal-atualizar");
     modalAtualizer.style.display = "none";
 }
 
-async function atualizarMensagem() {
+function atualizarMensagem() {
     let textoMensagem = ipt_atualizar_mensagem.value; 
 
     fetch(`/modal/atualizarMensagem/${idMensagem}`, {
@@ -50,7 +50,48 @@ async function atualizarMensagem() {
             window.location = window.location.pathname;
             }, "2000");
         } else {
-            throw "Houve um erro ao tentar realizar o cadastro!";
+            throw "Houve um erro ao tentar atualizar a sua mensagem!";
+        }
+    })
+    .catch(function (resposta) {
+        console.log(`#ERRO: ${resposta}`);
+    });
+}
+
+function confirmacaoDeletar() {
+    let modal = document.getElementById("modal");
+    modal.style.display = "none";
+
+    let modalDeletar = document.getElementById("modal-deletar");
+    modalDeletar.style = "flex";
+}
+
+function fecharConfirmacaoDeletar() {
+    let modalAtualizer = document.getElementById("modal-deletar");
+    modalAtualizer.style.display = "none";
+}
+
+function deletarMensagem() {
+    fetch(`/modal/deletarMensagem/${idMensagem}`, {
+        method: "DELETE",
+        headers: {
+        "Content-Type": "application/json",
+        }
+    })
+    .then(function (resposta) {
+        console.log("resposta: ", resposta);
+
+        if (resposta.ok) {
+            cardErro.style.display = "block";
+
+            mensagem_erro.innerHTML =
+            "Mensagem deletada com sucesso!";
+
+            setTimeout(() => {
+            window.location = window.location.pathname;
+            }, "2000");
+        } else {
+            throw "Houve um erro ao tentar deletar sua mensagem!";
         }
     })
     .catch(function (resposta) {

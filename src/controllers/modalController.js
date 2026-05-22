@@ -27,6 +27,27 @@ function atualizarMensagem(req, res){
     }
 };
 
+function deletarMensagem(req, res){
+    var id = req.params.idMensagem;
+
+    modalModel.deletarMensagem(id)
+    .then(
+        function (resultado) {
+            res.json(resultado);
+        }
+    ).catch(
+        function (erro) {
+            console.log(erro);
+            console.log(
+                "\nHouve um erro ao deletar a mensagem! Erro: ",
+                erro.sqlMessage
+            );
+            res.status(500).json(erro.sqlMessage);
+        }
+    );
+}
+
 module.exports = {
-    atualizarMensagem
+    atualizarMensagem,
+    deletarMensagem
 };
