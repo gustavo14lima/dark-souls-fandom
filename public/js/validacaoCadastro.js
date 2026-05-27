@@ -38,10 +38,10 @@ else if(nomeVar.length <= 1){
 
     finalizarAguardar();
     return false;
-}else if(senhaVar <= 6) {
+}else if(senhaVar >= 12 ) {
     cardErro.style.display = "block";
     mensagem_erro.innerHTML =
-    "Sua senha não está seguindo nossos parametros! Insira uma senha com mais de 6 senhas";
+    "Sua senha não está seguindo nossos parametros! Sua senha precisa ter 12 caracteres, letra maiúscula, letra minúscula, número e caractere especial!";
 
     finalizarAguardar();
     return false;

@@ -45,7 +45,7 @@ if(headerHome != null){
             <nav>
                 <ul>
                     <li>
-                        <a href="#">Desenvolvedor</a>
+                        <a href="../forum/desenvolvedor.html">Desenvolvedor</a>
                     </li>
                     <li>
                         <a href="../forum/forum.html">Fórum</a>

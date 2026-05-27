@@ -79,9 +79,9 @@ function obterDadosGrafico() {
     }
 
     fetch(`/dashboard/buscarComentarios`, { cache: 'no-store' }).then(function (response) {
-        if (response.ok) {
-            
+        if (response.ok) {            
             response.json().then(function (respostas) {
+
                 respostas.forEach((resposta) => {
                     if(resposta.fk_topico == 1){
                         contadorTopicosAjuda ++;
@@ -299,11 +299,11 @@ function plotarGraficoTopicoMaisDiscutido(resposta, valorAjuda, valorDicas, valo
     }]
 };
 
-// No seu loop ou inserção de dados, basta fazer isso:
-dados.datasets[0].data.push(valorAjuda);
-dados.datasets[0].data.push(valorDicas);
-dados.datasets[0].data.push(valorHistoria);
-dados.datasets[0].data.push(valorBuilds);
+    // No seu loop ou inserção de dados, basta fazer isso:
+    dados.datasets[0].data.push(valorAjuda);
+    dados.datasets[0].data.push(valorDicas);
+    dados.datasets[0].data.push(valorHistoria);
+    dados.datasets[0].data.push(valorBuilds);
 
     console.log('----------------------------------------------')
     console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGraficoTopicoMaisDiscutido":')

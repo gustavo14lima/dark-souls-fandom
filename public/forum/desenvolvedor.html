@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Souls Fandom - Desenvolvedor</title>
+
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/componentesReutilizaveis.css">
+    <link rel="stylesheet" href="../css/desenvolvedor.css">
+
+</head>
+<body>
+    
+    <div class="header-home"></div>
+    <main>
+        <section class="section-card">
+            <button onclick="anteriorCard()">
+                <figure class="seta-esquerda">
+                    <img src="../assets/imgs/seta-direita.png" alt="Imagem de uma seta para a direita">
+                </figure>
+            </button>
+
+            <div class="information">
+                <h1 class="titulo"></h1>
+                <div class="image-text">
+                    <div class="imagem"></div>
+                    <p class="paragrafo"></p>
+                </div>
+            </div>
+
+            <button onclick="proximoCard()">
+                <figure class="seta-direita">
+                    <img src="../assets/imgs/seta-direita.png" alt="Imagem de uma seta para a direita">
+                </figure>
+            </button>
+        </section>
+    </main>
+
+    <script src="../js/componentesReutilizaveis.js"></script>
+
+    <script>
+        let contador = 0;
+        let titulo = document.querySelector(".titulo");
+        let texto = document.querySelector(".paragrafo");
+        let imagem = document.querySelector(".imagem");
+
+        let arrayTitulos = [
+            "<h3>Sobre mim</h3>",
+            "<h3>Família</h3>",
+            "<h3>Jogatinas</h3>",
+            "<h3>Inspirações</h3>"
+        ];
+
+        let arrayTextos = [
+            `<p class="paragrafo">Este é quem vos fala... Me chamo Gustavo Lima de Araujo, atualmente tenho 18 anos. Estudo Ciência da computação da instituição SPTech. Meus hobbies são estudar alguns assuntos dos mais diversos, jogar vídeo game (especialmente Souls Likes e qualquer jogo junto com o meu irmão) e assitir animes.</p>`,
+            `<p class="paragrafo">Atualmente, eu estou morando com meus pais e meu irmão mais novo, Davi Lima. Eles são o meu 'Estus Flasks', sempre estão me dando forças para continuar e sempre me motivando da melhor forma possível</p>`,
+            `<p class="paragrafo">Eu iniciei minhas jogatinas de Dark Souls I em 2023, no qual, me impressionei com os vídeos do HandsomeD e com os vídeos do Gemaplys. Com o decorrer do jogo, foi entendendo mais sobre o desenvolvimento e história do jogo, o que me fez me apaixonar mais ainda pelo jogo, principalmente pelo carisma do Solaire de Astora e sobre a ideia da implementação do modo Co-op. Minhas jogatinas se resume em builds de força (com a espada grande, mais conhecida como “espada do guts”) e builds de fé (cosplay de Solaire são as mais comuns).</p>`,
+            `<p class="paragrafo">O sentimento que Dark Souls I me entrega foi o principal motivo para ele ser o tema deste projeto. A ambientação sombia, inimigos fortes e aterrorizantes e a tremenda vontade de desistir são os principais pontos do jogo, mas por outro lado, temos um lado aconchegante no jogo. O nosso primeiro encontro com Solaire, a vista que temos em Anor Londo e a história e copanheirismos que alguns personagens nos dão, são pontos que inspira a continuar o jogo, mesmo que a situação esteja dificil. Solaire sempre nos encontra em momentos dificies. No nosso primeiro encontro, mesmo sendo completos desconhecidos, ao perceber que somos iguais e estamos no mesmo mundo, não tem por que não nos ajudarmos. A confiança, o carisma, esse sentimento que Solaire nos entrega é inexplicável...</p>`
+        ];
+
+        let arrayImagem = [
+            `<img class="image" src="https://moodle.sptech.school/pluginfile.php/25716/user/icon/boost/f1?rev=1698245" alt="Foto do Desenvolvedor do Dark Souls Fandom">`,
+            `<img class="image" src="https://moodle.sptech.school/pluginfile.php/25716/user/icon/boost/f1?rev=1698245" alt="Foto do Desenvolvedor do Dark Souls Fandom">`,
+            `<img class="image" src="../assets/imgs/solaire-i-want-you.png" alt="Imagem do Solaire">`,
+            `<img class="image" src="../assets/imgs/solaire-chosen-undead.png" alt="Imagem do Solaire junto com o Chosen Undead">`
+        ];
+
+        titulo.innerHTML = arrayTitulos[0];
+        texto.innerHTML = arrayTextos[0];
+        imagem.innerHTML = arrayImagem[0];
+
+        function proximoCard() {
+            contador++;
+
+            if(contador == arrayTextos.length){
+                contador = 0
+            }
+            titulo.innerHTML = arrayTitulos[contador];
+            texto.innerHTML = arrayTextos[contador];
+            imagem.innerHTML = arrayImagem[contador];
+
+        };
+
+        function anteriorCard() {
+            contador --;
+            if(contador < 0){
+                contador = arrayTextos.length - 1;
+            }
+            titulo.innerHTML = arrayTitulos[contador];
+            texto.innerHTML = arrayTextos[contador];
+            imagem.innerHTML = arrayImagem[contador];
+        };
+
+
+    </script>
+
+</body>
+</html>
