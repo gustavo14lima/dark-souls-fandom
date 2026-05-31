@@ -56,7 +56,7 @@ if(headerHome != null){
                 </ul>
             </nav>
 
-            <button onclick="window.location.href='../index.html'">
+            <button onclick="limparSessao()">
                 <figure>
                     <h2>Saída</h2>
                     <img src="../assets/imgs/icon-sair.png" alt="Icon de Sair">

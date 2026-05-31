@@ -9,8 +9,8 @@
     <link rel="stylesheet" href="../css/componentesReutilizaveis.css">
     <link rel="stylesheet" href="../css/dasboard.css">
 
-</head>
-<body onload="obterDadosGrafico()">
+</head> 
+<body onload="obterDadosGrafico(); verificarUsuarioLogado()">
 
     <div class="header-home"></div>
 
@@ -58,13 +58,14 @@
                     <th>N° do Ranking</th>
                     <th>Nome do Jogador</th>
                     <th>Tópico que mais conversou</th>
-                    <th>Quantidade de vezes que falou</th>
+                    <th>Total de vezes que interágil</th>
                 </tr>
                 <tbody id="table-players"></tbody>
             </table>
         </section>
     </main>
 
+    <script src="../js/sessao.js"></script>
     <script src="../js/componentesReutilizaveis.js"></script>
     <script src="../js/criacaoDashboard.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

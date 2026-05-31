@@ -12,11 +12,11 @@
     <link rel="stylesheet" href="../css/cardErro.css">
 
 </head>
-<body onload="listarMensagens()">
+<body onload="listarMensagens(); verificarUsuarioLogado()">
     
     <div class="header-home"></div>
 
-    <div class="container-chat">
+    <div class="container-chat" onload="listarMensagens()">
         <div class="introduction">
             <section class="section-introduction">
                 <h1 class="title">

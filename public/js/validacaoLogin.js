@@ -35,6 +35,7 @@ function entrar() {
                 console.log(JSON.stringify(json));
                 sessionStorage.EMAIL_USUARIO = json.email;
                 sessionStorage.NOME_USUARIO = json.nome_usuario;
+                sessionStorage.ID_USUARIO = json.id_usuario;
                 cardErro.style.display = "block"
                 mensagem_erro.innerHTML = "Login realizado com sucesso! Você está sendo direcionado para a nossa home...";
 
