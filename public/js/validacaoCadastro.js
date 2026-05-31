@@ -5,8 +5,8 @@ function cadastrar() {
 
 //Recupere o valor da nova input pelo nome do id
 // Agora vá para o método fetch logo abaixo
-var nomeVar = ipt_nome.value;
-var emailVar = ipt_email.value;
+var nomeVar = ipt_nome.value.trim();
+var emailVar = ipt_email.value.trim();
 var senhaVar = ipt_senha.value;
 var confirmacaoSenhaVar = ipt_confirmacao_senha.value;
 var idUsuarioVincular;

@@ -112,12 +112,11 @@ function contarMensagens() {
                     console.log(contagemTopico);
                     console.log(resposta.contagem);
                     
-                    if(contagemTopico < resposta.contagem){
+                    if(contagemTopico != resposta.contagem){
                         listarMensagens();
                     } else {
                         contarMensagens();
                     }
-
                     contagemTopico = resposta.contagem;
                 })
             });
@@ -125,4 +124,6 @@ function contarMensagens() {
     })
 };
 
-setInterval(() => contarMensagens(), 2000);
+setInterval(() => {
+    contarMensagens();
+}, 2000);
