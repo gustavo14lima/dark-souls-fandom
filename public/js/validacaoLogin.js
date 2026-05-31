@@ -30,14 +30,11 @@ function entrar() {
         console.log("resposta: ", resposta);
 
         if (resposta.ok) {
-            console.log(resposta);
-
             resposta.json().then(json => {
                 console.log(json);
                 console.log(JSON.stringify(json));
                 sessionStorage.EMAIL_USUARIO = json.email;
                 sessionStorage.NOME_USUARIO = json.nome_usuario;
-                sessionStorage.ID_USUARIO = json.id_usuario;
                 cardErro.style.display = "block"
                 mensagem_erro.innerHTML = "Login realizado com sucesso! Você está sendo direcionado para a nossa home...";
 
@@ -48,6 +45,9 @@ function entrar() {
             });
         
         } else {
+            cardErro.style.display = "block"
+            mensagem_erro.innerHTML = "Email ou Senha estão incorretos! Tente novamente";
+
             console.log("Houve um erro ao tentar realizar o login!");
 
             resposta.text().then(texto => {
