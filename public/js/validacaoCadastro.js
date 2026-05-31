@@ -15,13 +15,13 @@ let alfabeto = "abcdefghijklmnopqrstuvwxyz";
 let numeros = "12345678890";
 let caracteresEspeciais = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
 
-function validacaoSenha(senha){
-    let comprimentoIdeal = false;
-    let contemLetraMaiuscula = false;
-    let contemLetraMinuscula = false;
-    let contemNumero = false;
-    let contemCaracterEspecial = false;
+let comprimentoIdeal = false;
+let contemLetraMaiuscula = false;
+let contemLetraMinuscula = false;
+let contemNumero = false;
+let contemCaracterEspecial = false;
 
+function validacaoSenha(senha){
     if(senha.length >= 12){
         comprimentoIdeal = true;
     }
@@ -49,7 +49,7 @@ function validacaoSenha(senha){
         };
 
         for(let j = 0; j < caracteresEspeciais.length; j++){
-            if(senha[i] == alfabeto[j].toLowerCase()){
+            if(senha[i] == caracteresEspeciais[j]){
                 contemCaracterEspecial = true;
                 break;
             }
