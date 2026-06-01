@@ -25,13 +25,13 @@ let maiorDia = 0;
 let rankingPlayer = 1;
 let maiorPlayer = 0;
 
+let rankingVoce = 0;
 
 function descobrirTopicoMaisConversadoUsuario(ajuda, dicas, historia, build) {
     // Variaveis para a descoberta da coluna "Tópico que mais conversou"
     let valorDoTopicoMaisDiscutido = 0;
     let arrayDosTopicos = [];
-    let rankingVoce = 0;
-    
+
     arrayDosTopicos.push(ajuda);
     arrayDosTopicos.push(dicas);
     arrayDosTopicos.push(historia);
@@ -225,7 +225,7 @@ function obterDadosGrafico() {
                             </tr>
                         `
                     }
-                    if(resposta.usuario_atual == sessionStorage.usuario_atual){
+                    if(resposta.usuario_atual == sessionStorage.NOME_USUARIO){
                         rankingVoce = rankingPlayer;
                     }
 
@@ -244,7 +244,7 @@ function obterDadosGrafico() {
             console.error('A reposta não deu ok');
         }
         // Obter a posição do usuário no ranking de jogadores
-        fetch(`/dashboard/buscarUsuarioAtual/${sessionStorage.usuario_atual}`, { cache: 'no-store'}).then(function (response) {        
+        fetch(`/dashboard/buscarUsuarioAtual/${sessionStorage.NOME_USUARIO}`, { cache: 'no-store'}).then(function (response) {        
             if(response.ok){
                 response.json().then(function (respostas) {
                     respostas.forEach((resposta) => {

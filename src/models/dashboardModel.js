@@ -63,28 +63,28 @@ function buscarUsuariosMaisInterativos() {
 function buscarUsuarioAtual(nome_usuario){
     var instrucaoSql = `
         SELECT
-            u.nome_usuario,
+            u.nome_usuario AS usuario_atual,
             COUNT(c.fk_topico) AS contagem_topico,
             (SELECT
                 COUNT(c.fk_topico)
             FROM comentario AS c
             JOIN usuario AS u ON c.fk_usuario = u.id_usuario
-            WHERE c.fk_topico = 1) AS contagem_ajuda,
+            WHERE c.fk_topico = 1 AND u.nome_usuario = usuario_atual) AS contagem_ajuda,
             (SELECT
                 COUNT(c.fk_topico)
             FROM comentario AS c
             JOIN usuario AS u ON c.fk_usuario = u.id_usuario
-            WHERE c.fk_topico = 2) AS contagem_dica,
+            WHERE c.fk_topico = 2 AND u.nome_usuario = usuario_atual) AS contagem_dica,
             (SELECT
                 COUNT(c.fk_topico)
             FROM comentario AS c
             JOIN usuario AS u ON c.fk_usuario = u.id_usuario
-            WHERE c.fk_topico = 3) AS contagem_historia,
+            WHERE c.fk_topico = 3 AND u.nome_usuario = usuario_atual) AS contagem_historia,
             (SELECT
                 COUNT(c.fk_topico)
             FROM comentario AS c
             JOIN usuario AS u ON c.fk_usuario = u.id_usuario
-            WHERE c.fk_topico = 4) AS contagem_builds
+            WHERE c.fk_topico = 4 AND u.nome_usuario = usuario_atual) AS contagem_builds
         FROM usuario AS u
         JOIN comentario AS c ON u.id_usuario = c.fk_usuario
         JOIN topico_comentario AS tc ON tc.id_topico = c.fk_topico
