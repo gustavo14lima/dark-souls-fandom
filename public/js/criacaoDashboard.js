@@ -25,12 +25,13 @@ let maiorDia = 0;
 let rankingPlayer = 1;
 let maiorPlayer = 0;
 
-// Variaveis para a descoberta da coluna "Tópico que mais conversou"
-let valorDoTopicoMaisDiscutido = 0;
-let arrayDosTopicos = [];
-let rankingVoce = 0;
 
 function descobrirTopicoMaisConversadoUsuario(ajuda, dicas, historia, build) {
+    // Variaveis para a descoberta da coluna "Tópico que mais conversou"
+    let valorDoTopicoMaisDiscutido = 0;
+    let arrayDosTopicos = [];
+    let rankingVoce = 0;
+    
     arrayDosTopicos.push(ajuda);
     arrayDosTopicos.push(dicas);
     arrayDosTopicos.push(historia);
@@ -218,13 +219,13 @@ function obterDadosGrafico() {
                         tablePlayers.innerHTML += `
                             <tr>
                                 <th>${rankingPlayer}</th>
-                                <th>${resposta.nome_usuario}</th>
+                                <th>${resposta.usuario_atual}</th>
                                 <th>${descobrirTopicoMaisConversadoUsuario(resposta.contagem_ajuda, resposta.contagem_dica, resposta.contagem_historia, resposta.contagem_builds)}</th>
                                 <th>${resposta.contagem_topico}</th>
                             </tr>
                         `
                     }
-                    if(resposta.nome_usuario == sessionStorage.NOME_USUARIO){
+                    if(resposta.usuario_atual == sessionStorage.usuario_atual){
                         rankingVoce = rankingPlayer;
                     }
 
@@ -234,7 +235,7 @@ function obterDadosGrafico() {
 
                 for(let i = 0; i < respostas.length; i++){
                     if(respostas[i].contagem_topico == maiorPlayer){
-                        subtitlePlayer.innerHTML = respostas[i].nome_usuario;
+                        subtitlePlayer.innerHTML = respostas[i].usuario_atual;
                     }
                 }
 
@@ -243,14 +244,14 @@ function obterDadosGrafico() {
             console.error('A reposta não deu ok');
         }
         // Obter a posição do usuário no ranking de jogadores
-        fetch(`/dashboard/buscarUsuarioAtual/${sessionStorage.NOME_USUARIO}`, { cache: 'no-store'}).then(function (response) {        
+        fetch(`/dashboard/buscarUsuarioAtual/${sessionStorage.usuario_atual}`, { cache: 'no-store'}).then(function (response) {        
             if(response.ok){
                 response.json().then(function (respostas) {
                     respostas.forEach((resposta) => {
                         tablePlayers.innerHTML += `
                             <tr class="section-user">
                                 <th>${rankingVoce}</th>
-                                <th>${resposta.nome_usuario}</th>
+                                <th>${resposta.usuario_atual}</th>
                                 <th>${descobrirTopicoMaisConversadoUsuario(resposta.contagem_ajuda, resposta.contagem_dica, resposta.contagem_historia, resposta.contagem_builds)}</th>
                                 <th>${resposta.contagem_topico}</th>
                             </tr>
