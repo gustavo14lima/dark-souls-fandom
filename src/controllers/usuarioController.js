@@ -1,15 +1,19 @@
 var usuarioModel = require("../models/usuarioModel.js");
 
+// Função autenticar o Login do usuário
 function autenticar(req, res) {
+    // Captura das informações atráves do corpo de um JSON 
     var email = req.body.emailServer;
     var senha = req.body.senhaServer;
 
+    // Verificando se algum campo está indefinido ou não
     if (email == undefined) {
         res.status(400).send("Seu email está undefined!");
     } else if (senha == undefined) {
         res.status(400).send("Sua senha está indefinida!");
     } else {
 
+        // Utilizando a query SQL para autentifcar o Login do usuário
         usuarioModel.autenticar(email, senha)
             .then(
                 function (resultadoAutenticar) {
@@ -19,6 +23,7 @@ function autenticar(req, res) {
                     if (resultadoAutenticar.length == 1) {
                         console.log(resultadoAutenticar);
 
+                        // Utilizando a query SQL para buscar todos os usuário que possuem o email digitado
                         usuarioModel.buscarUsuarioPorEmail(resultadoAutenticar[0].email)
                             .then((resultadoUsuarios) => {
                                 if (resultadoUsuarios.length > 0) {
@@ -49,9 +54,9 @@ function autenticar(req, res) {
 
 }
 
+// Função para cadastrar usuário
 function cadastrar(req, res) {
-    // Crie uma variável que vá recuperar os valores do arquivo cadastro.html
-    // Lembrando, que todas as variaveis criadas aqui, são os campos da entidade 'usuario' do banco de dados
+    // Captura das informações atráves do corpo de um JSON 
     var nome = req.body.nomeUsuarioServer;
     var email = req.body.emailServer;
     var senha = req.body.senhaServer;
@@ -65,7 +70,7 @@ function cadastrar(req, res) {
         res.status(400).send("Sua senha está undefined!");
     } else {
         
-        // Passe os valores como parâmetro e vá para o arquivo usuarioModel.js
+        // Utilizando a query SQL para inserir os dados do usuário no banco de dados
         usuarioModel.cadastrar(nome, email, senha)
         .then(
             function (resultado) {
@@ -84,12 +89,15 @@ function cadastrar(req, res) {
     }
 }
 
+// Função para listar todos os usuários
 function listar(req, res) {
+    // Utilizando a query SQL para mostrar todos os usuários cadastrados
   usuarioModel.listar().then((resultado) => {
     res.status(200).json(resultado);
   });
 }
 
+// Exportando todas as funções
 module.exports = {
     autenticar,
     cadastrar,
