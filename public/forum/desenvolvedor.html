@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../css/desenvolvedor.css">
 
 </head>
+<!-- Toda vez que a página for reiniciada, chamará a função -->
 <body onload="verificarUsuarioLogado()">
     
     <div class="header-home"></div>
@@ -40,11 +41,16 @@
     <script src="../js/componentesReutilizaveis.js"></script>
 
     <script>
+        // Atribuindo um contador para mostrar o próximo card ou o card anterior 
         let contador = 0;
+        // Buscando o elemento com a classe "titulo"
         let titulo = document.querySelector(".titulo");
+        // Buscando o elemento com a classe "paragrafo"
         let texto = document.querySelector(".paragrafo");
+        // Buscando o elemento com a classe "imagem"
         let imagem = document.querySelector(".imagem");
 
+        // Criando um array de objetos com todas as informações dos cards
         let informacoesCarrosel = [
             {
                 titulo: "<h3>Sobre mim</h3>",
@@ -68,13 +74,16 @@
             }
         ];
 
+        // Mostrando as primeiras informações do card no primeiro card
         titulo.innerHTML = informacoesCarrosel[0].titulo;
         texto.innerHTML = informacoesCarrosel[0].texto;
         imagem.innerHTML = informacoesCarrosel[0].imagem;
 
+        // Função que mostra a próxima informação do card
         function proximoCard() {
             contador++;
 
+            // Se o contador chegar no limite, ele reinicia a contagem
             if(contador == informacoesCarrosel.length){
                 contador = 0
             }
@@ -84,8 +93,11 @@
 
         };
 
+        // Função que mostra a informação do card anterior
         function anteriorCard() {
             contador --;
+
+            // Se o contador chegar no fim, ele mostra o último card
             if(contador < 0){
                 contador = informacoesCarrosel.length - 1;
             }

@@ -41,10 +41,14 @@
 
     <script src="../js/componentesReutilizaveis.js"></script>
     <script>
+        // Atribuindo um contador para mostrar o próximo card ou o card anterior 
         let contador = 0;
+        // Buscando o elemento com a classe "titulo"
         let titulo = document.querySelector(".titulo");
+        // Buscando o elemento com a classe "paragrafo"
         let texto = document.querySelector(".paragrafo");
 
+        // Criando um array de objetos com todas as informações dos cards
         let informacoesCarrosel = [
             {
                 titulo: "<h1>A Primeira Chama</h1>",
@@ -68,12 +72,15 @@
             }
         ]
 
+        // Mostrando as primeiras informações do card no primeiro card
         titulo.innerHTML = informacoesCarrosel[0].titulo;
         texto.innerHTML = informacoesCarrosel[0].texto;
 
+        // Função que mostra a próxima informação do card
         function proximoCard() {
             contador++;
 
+            // Se o contador chegar no limite, ele reinicia a contagem
             if(contador == informacoesCarrosel.length){
                 contador = 0
             }
@@ -81,8 +88,11 @@
             texto.innerHTML = informacoesCarrosel[contador].texto;
         };
 
+        // Função que mostra a informação do card anterior
         function anteriorCard() {
             contador --;
+
+            // Se o contador chegar no fim, ele mostra o último card
             if(contador < 0){
                 contador = informacoesCarrosel.length - 1;
             }

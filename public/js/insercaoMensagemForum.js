@@ -1,6 +1,8 @@
+// Váriaveis para atribuir o tópico de mensagem e a contagem de tópicos de todas as mensagens
 var topico_mensagem;
 var contagemTopico;
 
+// Atribuindo o valor de cada tópico na váriavel de acordo com a url
 if(window.location.pathname == `/forum/ajuda.html`){
     topico_mensagem = 1;
 } else if(window.location.pathname == `/forum/dica.html`){
@@ -11,28 +13,29 @@ if(window.location.pathname == `/forum/ajuda.html`){
     topico_mensagem = 4;
 }
 
+// Pegando o elemento com o id 'ipt_mensagem'
 const inputMensagem = document.getElementById('ipt_mensagem');
 
+// Função para inserir mensagem no banco de dados
 function inserirMensagem() {
     var mensagem = inputMensagem.value;  
     var id_usuario = sessionStorage.ID_USUARIO;
-    
-    console.log("Conteúdo da mensagem: ", mensagem);
-    console.log("ID do usuário: ", id_usuario);
 
+    // Fazendo uma requisição back-end na rota 'inserirMensagem'
     fetch("/forum/inserirMensagem", {
         method: "POST",
         headers: {
         "Content-Type": "application/json",
         },
+        // Criando um JSON e colocando os dados em seu corpo
         body: JSON.stringify({
             mensagemUsuario: mensagem,
             idUsuario: id_usuario,
             topicoMensagem: topico_mensagem
         }),
     })
+    // Toda vez que o usuário enviar uma mensagem, entrará nessa função
         .then(function (resposta) {
-            console.log("resposta: ", resposta);
             inputMensagem.value = "";
             listarMensagens();
         })
@@ -43,8 +46,9 @@ function inserirMensagem() {
     return false;
 };
 
-
+// Função para listar as mensagens
 function listarMensagens() {
+    // Fazendo uma requisição back-end na rota 'listarMensagens' específicando o tópico da mensagem
     fetch(`/forum/listarMensagens/${topico_mensagem}`, {
         method: "GET"
     })
@@ -52,14 +56,14 @@ function listarMensagens() {
         if(resposta.ok){
             resposta.json().then((mensagens) => {
                 
+                // Pegando o elemento que possui o id 'container_mensage'
                 let containerMensage = document.getElementById("container_mensage");
-                containerMensage.innerHTML = ""; 
                 
                 mensagens.forEach((mensagem) => {
 
+                    // Mostrando as mensagens que não são do usuário atual
                     if(mensagem.fk_usuario != sessionStorage.ID_USUARIO){
                         containerMensage.innerHTML += `
-
                             <div class="mensage user">
                                 <h2 class="user">${mensagem.nome_usuario}</h2>
                                 <p class="text-user">
@@ -68,7 +72,9 @@ function listarMensagens() {
                                 <p class="text-time">${mensagem.dt_formatada}</p>
                             </div>
                         `;
-                    } else {
+                    } 
+                    // Mostrando as mensagens que são do usuário atual
+                    else {
                         containerMensage.innerHTML += `
                             <div class="mensage you" id="mensage">
                                 <div class="section-up">
@@ -83,7 +89,7 @@ function listarMensagens() {
                         `;                        
                     }
                 });
-
+                // Chamando a função para sempre mostrar o final da sessão
                 rolarParaFinal();
 
                 });
@@ -97,11 +103,15 @@ function listarMensagens() {
 };
 
 function rolarParaFinal() {
+    // Pegando o elemento que possui o id 'container_mensage'
     let containerMensage = document.getElementById("container_mensage");
+    // A página irá ter seu foco na altura total da sessão container_mensage, ou seja, sempre vai mostrar o final da sessão
     containerMensage.scrollTop = containerMensage.scrollHeight;
 };
 
+// Função para contar as mensagens
 function contarMensagens() {
+    // Fazendo uma requisição back-end na rota 'contadorMensagensTopico' com o tópico da mensagem específico
     fetch(`/forum/contadorMensagensTopico/${topico_mensagem}`, {
         method: "GET"
     })
@@ -109,11 +119,12 @@ function contarMensagens() {
         if(resultados.ok){
             resultados.json().then((respostas) => {
                 respostas.forEach((resposta) => {                    
+                    // Caso a quantidade de tópico seja diferente da requisição back-end, liste todas as mensagens
                     if(contagemTopico != resposta.contagem){
                         listarMensagens();
-                    } else {
-                        contarMensagens();
                     }
+
+                    // Atribuindo a contagemTopico a quantidade de mensagens da requisição no back-end 
                     contagemTopico = resposta.contagem;
                 })
             });
@@ -121,6 +132,7 @@ function contarMensagens() {
     })
 };
 
+// A cada um segundo, irá chamar a função contarMensagens()
 setInterval(() => {
     contarMensagens();
-}, 2000);
+}, 1000);

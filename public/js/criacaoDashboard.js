@@ -32,18 +32,20 @@ function descobrirTopicoMaisConversadoUsuario(ajuda, dicas, historia, build) {
     let valorDoTopicoMaisDiscutido = 0;
     let arrayDosTopicos = [];
 
+    // Colocando todas as contagens em um array
     arrayDosTopicos.push(ajuda);
     arrayDosTopicos.push(dicas);
     arrayDosTopicos.push(historia);
     arrayDosTopicos.push(build);
 
-    
+    // Fazendo um laço de repetição para verificar qual tópico é o mais comentado
     for(let i = 0; i < arrayDosTopicos.length; i++){
         if(arrayDosTopicos[i] > valorDoTopicoMaisDiscutido) {
             valorDoTopicoMaisDiscutido = arrayDosTopicos[i];
         }
     };
     
+    // Verificando qual é o tópico de acordo com a quantidade total e a quantidade de cada tópico
     if(valorDoTopicoMaisDiscutido == ajuda){
         return `Ajuda`
     } else if(valorDoTopicoMaisDiscutido == dicas){
@@ -57,6 +59,7 @@ function descobrirTopicoMaisConversadoUsuario(ajuda, dicas, historia, build) {
 
 // Criação da Dashboard do "Tópico mais discutido na semana"
 function obterDadosGrafico() {
+    // Buscando elementos no HTML de acordo com o id
     let subtitleTopic = document.getElementById('subtitle_topic');
     let subtitleDay = document.getElementById('subtitle_day');
     let subtitlePlayer = document.getElementById('subtitle_player');
@@ -67,11 +70,13 @@ function obterDadosGrafico() {
         clearTimeout(proximaAtualizacao);
     }
 
+    // Fazendo uma requisição back-end na rota 'buscarComentarios'
     fetch(`/dashboard/buscarComentarios`, { cache: 'no-store' }).then(function (response) {
         if (response.ok) {            
             response.json().then(function (respostas) {
 
                 respostas.forEach((resposta) => {
+                    // Contando a quantidade total de comentário de cada tópico
                     if(resposta.fk_topico == 1){
                         contadorTopicosAjuda ++;
                     } else if(resposta.fk_topico == 2){
@@ -83,17 +88,20 @@ function obterDadosGrafico() {
                     }
                 });
 
+                // Atribuindo todas as contagens de tópicos em um array
                 todosTopicos.push(contadorTopicosAjuda);
                 todosTopicos.push(contadorTopicosDicas);
                 todosTopicos.push(contadorTopicosHistoria);
                 todosTopicos.push(contadorTopicosBuilds);
                 
+                // Laço de repetição para verificar qual é o tópico mais comentado
                 for(let i = 0; i < todosTopicos.length; i++){
                     if(todosTopicos[i] > maiorTopico){
                         maiorTopico = todosTopicos[i]
                     }
                 }
                 
+                // Verificando qual é o tópico de acordo com a quantidade total e a quantidade de cada tópico
                 if(maiorTopico == contadorTopicosAjuda){
                     subtitleTopic.innerHTML = `Ajuda`
                 } else if(maiorTopico == contadorTopicosDicas){
@@ -104,6 +112,7 @@ function obterDadosGrafico() {
                     subtitleTopic.innerHTML = `Builds`
                 }
 
+                // Pegando os dados e atribuindo a função 'plotarGraficoTopicoMaisDiscutido'
                 plotarGraficoTopicoMaisDiscutido(respostas, contadorTopicosAjuda, contadorTopicosDicas, contadorTopicosHistoria, contadorTopicosBuilds);
 
             });
@@ -116,10 +125,12 @@ function obterDadosGrafico() {
         });
 
     // Criação da Dashboard do "Dia da semana com mais interatividade"    
+    // Fazendo uma requisição back-end na rota 'buscarDiasDosComentarios'
     fetch(`/dashboard/buscarDiasDosComentarios`, { cache: 'no-store' }).then(function (response) {
         if (response.ok) {
             
             response.json().then(function (respostas) {
+                // Fazendo uma contagem para cada dia da semana
                 respostas.forEach((resposta) => {
                     if(resposta.dt_comentario == "Sunday"){
                         contadorSunday ++;
@@ -137,7 +148,8 @@ function obterDadosGrafico() {
                         contadorSaturday ++;
                     }
                 });
-                
+            
+                // Colocando a contagem em um array
                 todosDias.push(contadorSunday);
                 todosDias.push(contadorMonday);
                 todosDias.push(contadorTuesday);
@@ -146,12 +158,14 @@ function obterDadosGrafico() {
                 todosDias.push(contadorFriday);
                 todosDias.push(contadorSaturday);
                 
+                // Laço de repetição para descobrir qual foi o dia da semana com mais comentários
                 for(let i = 0; i < todosDias.length; i++){
                     if(todosDias[i] > maiorDia){
                         maiorDia = todosDias[i]
                     }
                 }
 
+                // Verificando qual foi o dia da semana com mais comentários
                 if(maiorDia == contadorSunday){
                     subtitleDay.innerHTML = `Domingo`
                 } else if(maiorDia == contadorMonday){
@@ -168,6 +182,7 @@ function obterDadosGrafico() {
                     subtitleDay.innerHTML = `Sábado`
                 }
 
+                // Pegando os dados e atribuindo a função 'plotarGraficoDiaSemanaMaisDiscutido'
                 plotarGraficoDiaSemanaMaisDiscutido(respostas, contadorSunday, contadorMonday, contadorTuesday, contadorWednesday, contadorThursday, contadorFriday, contadorSaturday);
             });
         } else {
@@ -179,15 +194,18 @@ function obterDadosGrafico() {
         });
 
     // Criando a tabela de "Jogador com mais interatividade"
+    // Fazendo uma requisição back-end na rota 'buscarUsuariosMaisInterativos'
     fetch(`/dashboard/buscarUsuariosMaisInterativos`, { cache: 'no-store'}).then(function (response) {
         if(response.ok){
             response.json().then(function (respostas) {
+                // Descobrindo qual é o jogador com o maior ranking
                 for(let i = 0; i < respostas.length; i++){
                     if(maiorPlayer < respostas[i].contagem_topico){
                         maiorPlayer = respostas[i].contagem_topico;
                     }
                 }
                 respostas.forEach((resposta) => {
+                    // Criando um ranking com os 10 (dez) jogadores com mais interatividade
                     if(rankingPlayer <= 10){
                         tablePlayers.innerHTML += `
                             <tr>
@@ -198,6 +216,7 @@ function obterDadosGrafico() {
                             </tr>
                         `
                     }
+                    // Se o nome do usuário no ranking for igual ao usuário
                     if(resposta.usuario_atual == sessionStorage.NOME_USUARIO){
                         rankingVoce = rankingPlayer;
                     }
@@ -206,6 +225,7 @@ function obterDadosGrafico() {
                 });
                 
 
+                // Criando a KPI para mostrar o jogador com mais interatividade
                 for(let i = 0; i < respostas.length; i++){
                     if(respostas[i].contagem_topico == maiorPlayer){
                         subtitlePlayer.innerHTML = respostas[i].usuario_atual;
@@ -217,10 +237,12 @@ function obterDadosGrafico() {
             console.error('A reposta não deu ok');
         }
         // Obter a posição do usuário no ranking de jogadores
+        // Fzendo uma requisição back-end na rota 'buscarUsuarioAtual' especificando o nome do usuário atual
         fetch(`/dashboard/buscarUsuarioAtual/${sessionStorage.NOME_USUARIO}`, { cache: 'no-store'}).then(function (response) {        
             if(response.ok){
                 response.json().then(function (respostas) {
                     respostas.forEach((resposta) => {
+                        // Criando a colocação do usuário atual na tabela 
                         tablePlayers.innerHTML += `
                             <tr class="section-user">
                                 <th>${rankingVoce}</th>
@@ -244,6 +266,7 @@ function obterDadosGrafico() {
     });
 }
 
+// Função para criar o gráfico dos tópicos mais discutidos 
 function plotarGraficoTopicoMaisDiscutido(resposta, valorAjuda, valorDicas, valorHistoria, valorBuilds) {
 
     // Criando estrutura para plotar gráfico - dados
@@ -298,6 +321,7 @@ function plotarGraficoTopicoMaisDiscutido(resposta, valorAjuda, valorDicas, valo
     );
 }
 
+// Função para criar o gráfico dos dias da semana mais discutidos
 function plotarGraficoDiaSemanaMaisDiscutido(resposta, valorSunday, valorMonday, valorTuesday, valorWednesday, valorThursday, valorFriday, valorSaturday) {
 
     // Criando estrutura para plotar gráfico - dados
@@ -313,14 +337,14 @@ function plotarGraficoDiaSemanaMaisDiscutido(resposta, valorSunday, valorMonday,
     }]
 };
 
-// No seu loop ou inserção de dados, basta fazer isso:
-dados.datasets[0].data.push(valorSunday);
-dados.datasets[0].data.push(valorMonday);
-dados.datasets[0].data.push(valorTuesday);
-dados.datasets[0].data.push(valorWednesday);
-dados.datasets[0].data.push(valorThursday);
-dados.datasets[0].data.push(valorFriday);
-dados.datasets[0].data.push(valorSaturday);
+    // No seu loop ou inserção de dados, basta fazer isso:
+    dados.datasets[0].data.push(valorSunday);
+    dados.datasets[0].data.push(valorMonday);
+    dados.datasets[0].data.push(valorTuesday);
+    dados.datasets[0].data.push(valorWednesday);
+    dados.datasets[0].data.push(valorThursday);
+    dados.datasets[0].data.push(valorFriday);
+    dados.datasets[0].data.push(valorSaturday);
 
     // Inserindo valores recebidos em estrutura para plotar o gráfico
     for (i = 0; i < resposta.length; i++) {

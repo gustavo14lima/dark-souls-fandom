@@ -1,10 +1,13 @@
 function entrar() {
     aguardar();
 
+    // Pegando o email e senha de inputs no html
     var emailVar = ipt_email.value;
     var senhaVar = ipt_senha.value;
 
+    // Verificando se estão vazios
     if (emailVar == "" || senhaVar == "") {
+        // Mensagem de erro
         cardErro.style.display = "block"
         mensagem_erro.innerHTML = "Os campos apresentados não podem estar vazios!";
         finalizarAguardar();
@@ -13,14 +16,13 @@ function entrar() {
         setInterval(sumirMensagem, 5000)
     }
 
-    console.log("FORM LOGIN: ", emailVar);
-    console.log("FORM SENHA: ", senhaVar);
-
+    // Fazendo uma requisição para o back-end na rota "autenticar"
     fetch("/usuarios/autenticar", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
+        // Criando um JSON e colocando em seu corpo o email e senha do usuário
         body: JSON.stringify({
             emailServer: emailVar,
             senhaServer: senhaVar
@@ -31,9 +33,11 @@ function entrar() {
 
         if (resposta.ok) {
             resposta.json().then(json => {
+                // Atribuindo ao sessionStorage (salvar dados temporários) a resposta da requisição
                 sessionStorage.EMAIL_USUARIO = json.email;
                 sessionStorage.NOME_USUARIO = json.nome_usuario;
                 sessionStorage.ID_USUARIO = json.id_usuario;
+                // Mensagem de sucesso
                 cardErro.style.display = "block"
                 mensagem_erro.innerHTML = "Login realizado com sucesso! Você está sendo direcionado para a nossa home...";
 
@@ -44,6 +48,7 @@ function entrar() {
             });
         
         } else {
+            // Mensagem de erro
             cardErro.style.display = "block"
             mensagem_erro.innerHTML = "Email ou Senha estão incorretos! Tente novamente";
 
