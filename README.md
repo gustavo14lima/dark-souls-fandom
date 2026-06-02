@@ -92,9 +92,9 @@ dark-souls-fandom/
 ├── public/
 │   ├── assets/
 │   ├── css/
-│   ├── js/
-│   ├── assets/
 │   ├── forum/
+│   ├── js/
+│   ├── pages/
 ├── src/
 │   ├── controllers/
 │   ├── database/
