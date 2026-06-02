@@ -113,7 +113,6 @@ else if(nomeVar.length <= 5){
 for (let i = 0; i < listaUsuariosCadastrados.length; i++) {
     if (listaUsuariosCadastrados[i].nome_usuario != nomeVar && listaUsuariosCadastrados[i].email != emailVar) {
         idUsuarioVincular = listaUsuariosCadastrados[i].id;
-        console.log("Nome de usuário e E-mail válido.");
         break;
     } else {
         cardErro.style.display = "block";
@@ -144,8 +143,6 @@ fetch("/usuarios/cadastrar", {
     }),
 })
     .then(function (resposta) {
-    console.log("resposta: ", resposta);
-
     if (resposta.ok) {
         cardErro.style.display = "block";
 
@@ -179,9 +176,6 @@ fetch("/usuarios/listar", {
     resposta.json().then((usuarios) => {
         usuarios.forEach((usuario) => {
         listaUsuariosCadastrados.push(usuario);
-
-        console.log("listaUsuariosCadastrados")
-        console.log(listaUsuariosCadastrados[0].nome_usuario)
         });
     });
     })

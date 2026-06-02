@@ -31,8 +31,6 @@ function entrar() {
 
         if (resposta.ok) {
             resposta.json().then(json => {
-                console.log(json);
-                console.log(JSON.stringify(json));
                 sessionStorage.EMAIL_USUARIO = json.email;
                 sessionStorage.NOME_USUARIO = json.nome_usuario;
                 sessionStorage.ID_USUARIO = json.id_usuario;

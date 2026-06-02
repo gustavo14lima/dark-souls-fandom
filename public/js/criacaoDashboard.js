@@ -95,11 +95,6 @@ function obterDadosGrafico() {
                     }
                 });
 
-                console.log(`Total de comentários em Ajuda: ${contadorTopicosAjuda}`);
-                console.log(`Total de comentários em Dicas: ${contadorTopicosDicas}`);
-                console.log(`Total de comentários em História: ${contadorTopicosHistoria}`);
-                console.log(`Total de comentários em Builds: ${contadorTopicosBuilds}`);
-
                 todosTopicos.push(contadorTopicosAjuda);
                 todosTopicos.push(contadorTopicosDicas);
                 todosTopicos.push(contadorTopicosHistoria);
@@ -120,7 +115,6 @@ function obterDadosGrafico() {
                 } else if(maiorTopico == contadorTopicosBuilds){
                     subtitleTopic.innerHTML = `Builds`
                 }
-
 
                 plotarGraficoTopicoMaisDiscutido(respostas, contadorTopicosAjuda, contadorTopicosDicas, contadorTopicosHistoria, contadorTopicosBuilds);
 
@@ -155,14 +149,6 @@ function obterDadosGrafico() {
                         contadorSaturday ++;
                     }
                 });
-
-                console.log(`Total de comentário no Domingo é: ${contadorSunday}`);
-                console.log(`Total de comentário na Segunda-Feira é: ${contadorMonday}`);
-                console.log(`Total de comentário na Terça-Feira é: ${contadorTuesday}`);
-                console.log(`Total de comentário na Quarta-Feira é: ${contadorWednesday}`);
-                console.log(`Total de comentário na Quinta-Feira é: ${contadorThursday}`);
-                console.log(`Total de comentário na Sexta-Feira é: ${contadorFriday}`);
-                console.log(`Total de comentário no Sábado é: ${contadorSaturday}`);
                 
                 todosDias.push(contadorSunday);
                 todosDias.push(contadorMonday);
@@ -171,7 +157,6 @@ function obterDadosGrafico() {
                 todosDias.push(contadorThursday);
                 todosDias.push(contadorFriday);
                 todosDias.push(contadorSaturday);
-                
                 
                 for(let i = 0; i < todosDias.length; i++){
                     if(todosDias[i] > maiorDia){
@@ -255,11 +240,7 @@ function obterDadosGrafico() {
                                 <th>${descobrirTopicoMaisConversadoUsuario(resposta.contagem_ajuda, resposta.contagem_dica, resposta.contagem_historia, resposta.contagem_builds)}</th>
                                 <th>${resposta.contagem_topico}</th>
                             </tr>
-                        `                    
-                        console.log(`As contagens de ajuda: ${resposta.contagem_ajuda}`);
-                        console.log(`As contagens de dica: ${resposta.contagem_dica}`);
-                        console.log(`As contagens de historia: ${resposta.contagem_historia}`);
-                        console.log(`As contagens de builds: ${resposta.contagem_builds}`);
+                        `
                     });
                 });
             } else {
@@ -279,8 +260,6 @@ function obterDadosGrafico() {
 // // Configura o gráfico (cores, tipo, etc), materializa-o na página e, 
 // // A função *plotarGrafico* também invoca a função *atualizarGrafico*
 function plotarGraficoTopicoMaisDiscutido(resposta, valorAjuda, valorDicas, valorHistoria, valorBuilds) {
-
-    console.log('iniciando plotagem do gráfico...');
 
     // Criando estrutura para plotar gráfico - dados
     let dados = {
@@ -306,10 +285,6 @@ function plotarGraficoTopicoMaisDiscutido(resposta, valorAjuda, valorDicas, valo
     dados.datasets[0].data.push(valorHistoria);
     dados.datasets[0].data.push(valorBuilds);
 
-    console.log('----------------------------------------------')
-    console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGraficoTopicoMaisDiscutido":')
-    console.log(resposta)
-
     // Inserindo valores recebidos em estrutura para plotar o gráfico
     for (i = 0; i < resposta.length; i++) {
         dados.datasets[0].data.push(valorAjuda);
@@ -317,14 +292,6 @@ function plotarGraficoTopicoMaisDiscutido(resposta, valorAjuda, valorDicas, valo
         dados.datasets[0].data.push(valorHistoria);
         dados.datasets[0].data.push(valorBuilds);
     }
-
-    console.log('----------------------------------------------')
-    console.log('O gráfico será plotado com os respectivos valores:')
-    console.log('Labels:')
-    console.log(`Ajuda, Dicas, História, Builds`)
-    console.log('Dados:')
-    console.log(dados.datasets)
-    console.log('----------------------------------------------')
 
     // Criando estrutura para plotar gráfico - config
     const config = {
@@ -351,8 +318,6 @@ function plotarGraficoTopicoMaisDiscutido(resposta, valorAjuda, valorDicas, valo
 // // A função *plotarGrafico* também invoca a função *atualizarGrafico*
 function plotarGraficoDiaSemanaMaisDiscutido(resposta, valorSunday, valorMonday, valorTuesday, valorWednesday, valorThursday, valorFriday, valorSaturday) {
 
-    console.log('iniciando plotagem do gráfico...');
-
     // Criando estrutura para plotar gráfico - dados
     let dados = {
     labels: ['Domingo', 'Segunda-Feira', 'Terça-Feira', 'Quarta-Feira', 'Quinta-Feira', 'Sexta-Feira', 'Sábado'],
@@ -375,10 +340,6 @@ dados.datasets[0].data.push(valorThursday);
 dados.datasets[0].data.push(valorFriday);
 dados.datasets[0].data.push(valorSaturday);
 
-    console.log('----------------------------------------------')
-    console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGraficoDiaSemanaMaisDiscutido":')
-    console.log(resposta)
-
     // Inserindo valores recebidos em estrutura para plotar o gráfico
     for (i = 0; i < resposta.length; i++) {
         dados.datasets[0].data.push(valorSunday);
@@ -389,14 +350,6 @@ dados.datasets[0].data.push(valorSaturday);
         dados.datasets[0].data.push(valorFriday);
         dados.datasets[0].data.push(valorSaturday);
     }
-
-    console.log('----------------------------------------------')
-    console.log('O gráfico será plotado com os respectivos valores:')
-    console.log('Labels:')
-    console.log(`Domingo, Segunda-Feira, Terça-Feira, Quarta-Feira, Quinta-Feira, Sexta-Feira, Sábado`)
-    console.log('Dados:')
-    console.log(dados.datasets)
-    console.log('----------------------------------------------')
 
     // Criando estrutura para plotar gráfico - config
     const config = {

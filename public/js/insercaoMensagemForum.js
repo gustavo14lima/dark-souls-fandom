@@ -108,10 +108,7 @@ function contarMensagens() {
     .then(function (resultados) {
         if(resultados.ok){
             resultados.json().then((respostas) => {
-                respostas.forEach((resposta) => {
-                    console.log(contagemTopico);
-                    console.log(resposta.contagem);
-                    
+                respostas.forEach((resposta) => {                    
                     if(contagemTopico != resposta.contagem){
                         listarMensagens();
                     } else {
