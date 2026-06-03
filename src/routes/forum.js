@@ -18,5 +18,11 @@ router.get("/contadorMensagensTopico/:topico_mensagem", function (req, res) {
     forumController.contadorMensagensTopico(req, res);
 });
 
+// Criação de rotas do tipo get e post junto com o end-point, correspondente a função do controller
+// A rota abaixo precisa de parâmetros específicos, neste caso, o tópico da mensagem
+router.get("/listarTextoMensagem/:topico_mensagem", function (req, res) {
+    forumController.listarTextoMensagem(req, res);
+});
+
 // Exportando as rotas criadas
 module.exports = router;

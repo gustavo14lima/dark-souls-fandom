@@ -1,6 +1,6 @@
 var database = require("../database/config.js")
 
-// Função quer realiza uma query SQL que mostra o tópico de todos os comentários
+// Função que realiza uma query SQL que mostra o tópico de todos os comentários
 function buscarComentarios(){
     var instrucaoSql = `
         SELECT
@@ -13,7 +13,7 @@ function buscarComentarios(){
     return database.executar(instrucaoSql);
 }
 
-// Função quer realiza uma query SQL que mostra o dia da semana de todos os comentários
+// Função que realiza uma query SQL que mostra o dia da semana de todos os comentários
 function buscarDiasDosComentarios() {
     var instrucaoSql = `
         SELECT
@@ -26,7 +26,7 @@ function buscarDiasDosComentarios() {
     return database.executar(instrucaoSql);
 };
 
-// Função quer realiza uma query SQL que mostra o nome do jogador, o total de comentários e a quantidade de comentário em cada tópico de todos os jogadores
+// Função que realiza uma query SQL que mostra o nome do jogador, o total de comentários e a quantidade de comentário em cada tópico de todos os jogadores
 function buscarUsuariosMaisInterativos() {
     var instrucaoSql = `
         SELECT
@@ -63,7 +63,7 @@ function buscarUsuariosMaisInterativos() {
     return database.executar(instrucaoSql);
 };
 
-// Função quer realiza uma query SQL que mostra o nome do jogador, o total de comentários e a quantidade de comentário em cada tópico do jogador específico (jogador atual)
+// Função que realiza uma query SQL que mostra o nome do jogador, o total de comentários e a quantidade de comentário em cada tópico do jogador específico (jogador atual)
 function buscarUsuarioAtual(nome_usuario){
     var instrucaoSql = `
         SELECT

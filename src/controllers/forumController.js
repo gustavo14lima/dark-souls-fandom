@@ -57,9 +57,20 @@ function contadorMensagensTopico(req, res) {
     });
 }
 
+// Função para listar apenas os textos das mensagens de um tópicos específico
+function listarTextoMensagem(req, res) {   
+    var topicoMensagem = req.params.topico_mensagem;
+
+    // Utilizando uma query sql para mostrar todos os textos das mensagens de um tópicos específico
+    forumModel.listarTextoMensagem(topicoMensagem).then((resultado) => {
+        res.status(200).json(resultado);
+    });
+}
+
 // Exportando as funções
 module.exports = {
     inserirMensagem,
     listarMensagens,
-    contadorMensagensTopico
+    contadorMensagensTopico,
+    listarTextoMensagem
 }

@@ -1,6 +1,6 @@
 var database = require("../database/config.js")
 
-// Função quer realiza uma query SQL que inseri mensagens no banco de dados
+// Função que realiza uma query SQL que inseri mensagens no banco de dados
 function inserirMensagem(mensagem, id_usuario, topico_mensagem){
     console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function inserirMensagem():", mensagem, id_usuario);
 
@@ -12,7 +12,7 @@ function inserirMensagem(mensagem, id_usuario, topico_mensagem){
     return database.executar(instrucaoSql);
 }
 
-// Função quer realiza uma query SQL que mostra todas as mensagens a partir de um tópico específico 
+// Função que realiza uma query SQL que mostra todas as mensagens a partir de um tópico específico 
 function listarMensagens(topico_mensagem){
   console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function listarMensagens()")
 
@@ -33,7 +33,7 @@ function listarMensagens(topico_mensagem){
   return database.executar(instrucaoSql);
 }
 
-// Função quer realiza uma query SQL que conta as mensagens a partir de um tópico específico
+// Função que realiza uma query SQL que conta as mensagens a partir de um tópico específico
 function contadorMensagensTopico(topico_mensagem){
     var instrucaoSql = `
     SELECT
@@ -46,9 +46,22 @@ function contadorMensagensTopico(topico_mensagem){
   return database.executar(instrucaoSql);
 }
 
+// Função que realiza uma query SQL que mostra os textos das mensagens de um tópicos específico
+function listarTextoMensagem(topico_mensagem){
+    var instrucaoSql = `
+    SELECT 
+        texto
+    FROM comentario 
+    WHERE fk_topico = ${topico_mensagem}
+    `;
+
+  return database.executar(instrucaoSql);
+}
+
 // Exportando as funções
 module.exports = {
     inserirMensagem,
     listarMensagens,
-    contadorMensagensTopico
+    contadorMensagensTopico,
+    listarTextoMensagem
 };
