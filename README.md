@@ -49,7 +49,7 @@ Siga os passos abaixo para executar o projeto na sua máquina:
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/gustavoLimaAraujo/dark-souls-fandom.git
+git clone https://github.com/gustavo14lima/dark-souls-fandom.git
 ```
 
 ### 2. Acesse a pasta do projeto
